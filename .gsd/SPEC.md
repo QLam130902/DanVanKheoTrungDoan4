@@ -3,7 +3,7 @@
 > **Status**: `FINALIZED`
 
 ## Vision
-Xây dựng một hệ thống "Dân vận khéo điện tử" chuyên nghiệp, hiện đại, mô phỏng giao diện báo điện tử (qdnd.vn), nhằm kết nối trực tuyến giữa Địa phương và Đơn vị quân đội, đồng thời là kênh truyền thông chính thống cho các hoạt động dân vận tại cơ sở.
+Xây dựng một hệ thống "Dân vận khéo điện tử" chuyên nghiệp cho **Trung đoàn bộ binh 4, Sư đoàn bộ binh 5** (Khẩu hiệu: *"Kiên cường bám trụ, lẫy lừng chiến công"*). Hệ thống mô phỏng giao diện báo điện tử (qdnd.vn), nhằm kết nối trực tuyến giữa Địa phương và Đơn vị, đồng thời là kênh truyền thông chính thống cho các hoạt động dân vận tại cơ sở.
 
 ## Goals
 1. **Số hóa quy trình**: Chuyển đổi việc gửi đề xuất, yêu cầu hỗ trợ dân vận từ thủ công sang trực tuyến.
