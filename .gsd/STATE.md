@@ -19,5 +19,6 @@ Phase 7 executed successfully. 3 plans, 6 tasks completed.
 - Frontend UI cho Dashboard, Edit, Preview hoàn thiện.
 
 ## Next Steps
-1. /plan 8 — Tích hợp Cloudinary Media.
+1. /execute 8 — Thực thi tích hợp Cloudinary Media.
+
 
