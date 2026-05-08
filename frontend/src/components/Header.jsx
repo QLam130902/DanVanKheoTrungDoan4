@@ -20,53 +20,81 @@ const Header = () => {
     window.location.reload();
   };
 
+  const showLocalBoard = currentUser?.roles?.includes("ROLE_LOCAL");
+  const showOfficerBoard = currentUser?.roles?.includes("ROLE_OFFICER");
+  const showAdminBoard = currentUser?.roles?.includes("ROLE_ADMIN");
+
   return (
     <header className="w-full">
       {/* Top Bar */}
-      <div className="bg-white text-army-dark py-1 px-4 text-xs md:text-sm flex justify-between items-center border-b border-gray-100">
-        <span>{new Date().toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
+      <div className="bg-white text-gray-800 py-2 px-4 text-xs md:text-sm flex justify-between items-center border-b border-gray-100 shadow-sm">
+        <span className="font-medium text-gray-500">{new Date().toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
         <div className="flex gap-4">
           {currentUser ? (
             <div className="flex gap-4 items-center">
-              <span className="font-bold border-r pr-4 border-gray-200">Chào, {currentUser.fullName || currentUser.username}</span>
-              <button onClick={logOut} className="hover:text-army-red transition-colors cursor-pointer">Đăng xuất</button>
+              <span className="font-bold text-red-700 border-r pr-4 border-gray-200 uppercase tracking-tighter">Chào, {currentUser.fullName || currentUser.username}</span>
+              <button onClick={logOut} className="hover:text-red-800 transition-colors cursor-pointer font-medium text-gray-600">Đăng xuất</button>
             </div>
           ) : (
-            <Link to="/login" className="hover:text-army-red transition-colors">Đăng nhập</Link>
+            <Link to="/login" className="hover:text-red-700 transition-colors font-medium text-gray-600">Đăng nhập</Link>
           )}
-          <a href="#" className="hover:text-army-red transition-colors">Liên hệ</a>
+          <a href="#" className="hover:text-red-700 transition-colors font-medium text-gray-600">Liên hệ</a>
         </div>
       </div>
 
-
-
       {/* Main Banner */}
-      <div className="bg-army-red text-white py-6 px-4 md:px-8 flex flex-col md:flex-row items-center justify-between border-b-4 border-army-gold">
-        <div className="flex items-center gap-4 mb-4 md:mb-0">
-          <div className="w-16 h-16 bg-white rounded-full flex items-center justify-center text-army-red font-bold text-2xl">
+      <div className="bg-red-700 text-white py-8 px-4 md:px-8 flex flex-col md:flex-row items-center justify-between border-b-4 border-yellow-500 relative overflow-hidden">
+        {/* Subtle pattern overlay */}
+        <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
+        
+        <div className="flex items-center gap-6 mb-6 md:mb-0 relative z-10">
+          <div className="w-20 h-20 bg-white rounded-xl shadow-lg flex items-center justify-center text-red-700 font-black text-3xl transform -rotate-3 border-2 border-yellow-500">
             TĐ4
           </div>
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold uppercase tracking-tight">Dân vận khéo điện tử</h1>
-            <p className="text-army-gold font-medium italic">Trung đoàn bộ binh 4 - Sư đoàn bộ binh 5</p>
+            <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none mb-1">Dân vận khéo điện tử</h1>
+            <p className="text-yellow-400 font-bold italic text-sm md:text-base tracking-wide">Trung đoàn bộ binh 4 - Sư đoàn bộ binh 5</p>
           </div>
         </div>
-        <div className="text-center md:text-right">
-          <p className="text-lg md:text-xl font-serif italic font-bold">"Kiên cường bám trụ, lẫy lừng chiến công"</p>
+        <div className="text-center md:text-right relative z-10">
+          <p className="text-xl md:text-2xl font-serif italic font-bold text-yellow-100 leading-tight">"Kiên cường bám trụ,<br className="hidden md:block" /> lẫy lừng chiến công"</p>
         </div>
       </div>
 
       {/* Navigation */}
-      <nav className="bg-white shadow-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-4">
-          <ul className="flex flex-wrap gap-6 py-3 font-bold text-army-dark uppercase text-sm">
-            <li className="hover:text-army-red cursor-pointer border-b-2 border-army-red">Trang chủ</li>
-            <li className="hover:text-army-red cursor-pointer">Chính trị</li>
-            <li className="hover:text-army-red cursor-pointer">Quân sự</li>
-            <li className="hover:text-army-red cursor-pointer">Dân vận khéo</li>
-            <li className="hover:text-army-red cursor-pointer">Hỗ trợ địa phương</li>
-            <li className="hover:text-army-red cursor-pointer">Video</li>
+      <nav className="bg-white shadow-xl sticky top-0 z-50 border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-14">
+          <ul className="flex gap-8 font-bold text-gray-800 uppercase text-xs md:text-sm h-full items-center">
+            <li className="h-full flex items-center border-b-4 border-red-700 text-red-700 hover:text-red-700 cursor-pointer transition-all">
+              <Link to="/">Trang chủ</Link>
+            </li>
+            <li className="hover:text-red-700 cursor-pointer transition-colors">Dân vận khéo</li>
+            <li className="hover:text-red-700 cursor-pointer transition-colors">Tin tức</li>
+            
+            {(showOfficerBoard || showAdminBoard) && (
+              <li className="hover:text-red-700 cursor-pointer transition-colors">
+                <Link to="/create-post">Tạo bài viết</Link>
+              </li>
+            )}
           </ul>
+
+          <div className="flex items-center gap-3">
+            {showLocalBoard && (
+              <Link to="/submit-request" className="bg-red-700 text-white text-[10px] md:text-xs px-5 py-2.5 rounded shadow-lg hover:bg-red-800 transition-all font-black uppercase tracking-tighter">
+                Gửi yêu cầu hỗ trợ
+              </Link>
+            )}
+            {showOfficerBoard && !showAdminBoard && (
+              <Link to="/admin" className="bg-gray-800 text-white text-[10px] md:text-xs px-5 py-2.5 rounded shadow-lg hover:bg-black transition-all font-black uppercase tracking-tighter">
+                Bản tin của tôi
+              </Link>
+            )}
+            {showAdminBoard && (
+              <Link to="/admin" className="bg-red-700 text-white text-[10px] md:text-xs px-5 py-2.5 rounded shadow-lg hover:bg-red-800 transition-all font-black uppercase tracking-tighter">
+                Quản trị CMS
+              </Link>
+            )}
+          </div>
         </div>
       </nav>
     </header>

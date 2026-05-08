@@ -4,6 +4,10 @@ import Home from './pages/Home'
 import Login from './pages/Login'
 import CreatePost from './pages/CreatePost'
 import PostDetail from './pages/PostDetail'
+import SubmitRequest from './pages/SubmitRequest'
+import OfficerDashboard from './pages/OfficerDashboard'
+import AdminDashboard from './pages/AdminDashboard'
+import EditPost from './pages/EditPost'
 import './index.css'
 
 function App() {
@@ -13,7 +17,11 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/create-post" element={<CreatePost />} />
+        <Route path="/edit-post/:id" element={<EditPost />} />
         <Route path="/posts/:id" element={<PostDetail />} />
+        <Route path="/submit-request" element={<SubmitRequest />} />
+        <Route path="/admin" element={<OfficerDashboard />} />
+        <Route path="/admin-dashboard" element={<AdminDashboard />} />
       </Routes>
     </Router>
   )

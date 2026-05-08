@@ -2,7 +2,7 @@ spring:
   application:
     name: danvankheo-server
   datasource:
-    url: jdbc:mysql://localhost:3307/danvankheo_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    url: jdbc:mysql://localhost:3307/danvankheo_db?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true&characterEncoding=UTF-8
     username: root
     password: rootpassword
     driver-class-name: com.mysql.cj.jdbc.Driver
@@ -13,9 +13,19 @@ spring:
     properties:
       hibernate:
         format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 50MB
+  mvc:
+    hiddenmethod:
+      filter:
+        enabled: true
 
 server:
   port: 8080
+  tomcat:
+    max-http-post-size: 50MB
 
 logging:
   level:

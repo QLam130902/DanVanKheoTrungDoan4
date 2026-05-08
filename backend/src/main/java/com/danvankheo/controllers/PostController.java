@@ -33,4 +33,25 @@ public class PostController {
         UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
         return postService.createPost(postRequest, userDetails.getUsername());
     }
+
+    @GetMapping("/my-posts")
+    @PreAuthorize("hasRole('OFFICER') or hasRole('ADMIN')")
+    public List<Post> getMyPosts() {
+        UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return postService.getPostsByAuthor(userDetails.getUsername());
+    }
+
+    @PutMapping("/{id}")
+    @PreAuthorize("hasRole('OFFICER') or hasRole('ADMIN')")
+    public Post updatePost(@PathVariable Long id, @RequestBody PostRequest postRequest) {
+        UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return postService.updatePost(id, postRequest, userDetails.getUsername());
+    }
+
+    @DeleteMapping("/{id}")
+    @PreAuthorize("hasRole('OFFICER') or hasRole('ADMIN')")
+    public void deletePost(@PathVariable Long id) {
+        UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        postService.deletePost(id, userDetails.getUsername());
+    }
 }

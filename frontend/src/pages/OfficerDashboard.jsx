@@ -1,61 +1,161 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import AdminSidebar from '../components/AdminSidebar';
+import PostService from '../services/post.service';
+import { Plus, Edit, Trash2, ExternalLink, Search } from 'lucide-react';
 
 const OfficerDashboard = () => {
-  const mockPosts = [
-    { id: 1, title: "Trung đoàn 4 hoàn thành xuất sắc nhiệm vụ diễn tập...", category: "Quân sự", status: "Đã xuất bản", date: "8/5/2026" },
-    { id: 2, title: "Đẩy mạnh phong trào 'Dân vận khéo' tại các địa bàn...", category: "Dân vận", status: "Nháp", date: "7/5/2026" },
-  ];
+  const [posts, setPosts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [searchTerm, setSearchTerm] = useState('');
+
+  const fetchPosts = () => {
+    setLoading(true);
+    PostService.getMyPosts().then(
+      (response) => {
+        setPosts(response.data);
+        setLoading(false);
+      },
+      (error) => {
+        console.error("Lỗi khi tải bài viết cá nhân:", error);
+        setLoading(false);
+      }
+    );
+  };
+
+  useEffect(() => {
+    fetchPosts();
+  }, []);
+
+  const handleDelete = (id) => {
+    if (window.confirm("Bạn có chắc chắn muốn xóa bài viết này không? Hành động này không thể hoàn tác.")) {
+      PostService.deletePost(id).then(
+        () => {
+          alert("Xóa bài viết thành công!");
+          fetchPosts();
+        },
+        (error) => {
+          alert("Có lỗi xảy ra khi xóa: " + error.message);
+        }
+      );
+    }
+  };
+
+  const filteredPosts = posts.filter(post => 
+    post.title.toLowerCase().includes(searchTerm.toLowerCase())
+  );
 
   return (
-    <div className="flex bg-gray-50 min-h-screen">
+    <div className="flex bg-gray-100 min-h-screen font-sans">
       <AdminSidebar />
-      <div className="flex-grow p-10">
-        <div className="flex justify-between items-center mb-10">
-          <h1 className="text-2xl font-bold text-army-dark uppercase border-b-4 border-army-red pb-2">
-            Quản lý tin bài
-          </h1>
-          <button className="bg-army-red text-white px-6 py-2 rounded-md font-bold hover:bg-army-dark transition-colors flex items-center gap-2">
-            + Đăng tin mới
-          </button>
+      <div className="flex-grow p-6 md:p-10 overflow-x-hidden">
+        {/* Header Section */}
+        <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-10 gap-4">
+          <div>
+            <h1 className="text-3xl font-black text-gray-800 uppercase tracking-tighter">
+              Quản lý tin bài của tôi
+            </h1>
+            <p className="text-gray-500 font-bold text-xs uppercase tracking-widest mt-1">Hệ thống quản lý nội dung số TĐ4</p>
+          </div>
+          <Link to="/create-post" className="bg-red-700 text-white px-8 py-4 rounded-xl font-black uppercase tracking-tighter hover:bg-red-800 transition-all shadow-xl shadow-red-200 flex items-center gap-3 active:scale-95">
+            <Plus size={20} /> Đăng bài mới
+          </Link>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm overflow-hidden border border-gray-200">
-          <table className="w-full text-left">
-            <thead className="bg-gray-50 text-army-dark uppercase text-xs font-bold border-b">
-              <tr>
-                <th className="px-6 py-4">STT</th>
-                <th className="px-6 py-4">Tiêu đề</th>
-                <th className="px-6 py-4">Chuyên mục</th>
-                <th className="px-6 py-4">Trạng thái</th>
-                <th className="px-6 py-4">Ngày tạo</th>
-                <th className="px-6 py-4">Thao tác</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y text-sm">
-              {mockPosts.map((post, index) => (
-                <tr key={post.id} className="hover:bg-gray-50 transition-colors">
-                  <td className="px-6 py-4 text-gray-500">{index + 1}</td>
-                  <td className="px-6 py-4 font-bold text-army-dark">{post.title}</td>
-                  <td className="px-6 py-4">
-                    <span className="bg-blue-50 text-blue-700 px-2 py-1 rounded text-[10px] font-bold uppercase">{post.category}</span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase ${post.status === 'Đã xuất bản' ? 'bg-green-50 text-green-700' : 'bg-gray-100 text-gray-600'}`}>
-                      {post.status}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4 text-gray-500">{post.date}</td>
-                  <td className="px-6 py-4">
-                    <div className="flex gap-3 text-army-red font-bold text-xs">
-                      <button className="hover:underline">Sửa</button>
-                      <button className="text-gray-400 hover:text-red-600 hover:underline">Xóa</button>
-                    </div>
-                  </td>
+        {/* Stats Summary */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <p className="text-gray-400 font-black text-[10px] uppercase tracking-widest mb-1">Tổng số bài viết</p>
+                <p className="text-3xl font-black text-gray-800">{posts.length}</p>
+            </div>
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <p className="text-gray-400 font-black text-[10px] uppercase tracking-widest mb-1">Đã xuất bản</p>
+                <p className="text-3xl font-black text-green-600">{posts.filter(p => p.published).length}</p>
+            </div>
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <p className="text-gray-400 font-black text-[10px] uppercase tracking-widest mb-1">Đang chờ/Nháp</p>
+                <p className="text-3xl font-black text-yellow-500">{posts.filter(p => !p.published).length}</p>
+            </div>
+        </div>
+
+        {/* Search & Filter */}
+        <div className="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 mb-6 flex items-center gap-4">
+            <div className="relative flex-grow">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
+                <input 
+                    type="text" 
+                    placeholder="Tìm kiếm bài viết của bạn..." 
+                    className="w-full pl-12 pr-4 py-3 bg-gray-50 border-2 border-gray-50 rounded-xl focus:border-red-700 outline-none font-medium transition-all"
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                />
+            </div>
+        </div>
+
+        {/* Table Section */}
+        <div className="bg-white rounded-3xl shadow-xl shadow-gray-200/50 overflow-hidden border border-gray-100">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="bg-gray-50 text-gray-400 uppercase text-[10px] font-black tracking-widest border-b border-gray-100">
+                  <th className="px-8 py-5">Bài viết</th>
+                  <th className="px-8 py-5">Chuyên mục</th>
+                  <th className="px-8 py-5 text-center">Trạng thái</th>
+                  <th className="px-8 py-5">Ngày tạo</th>
+                  <th className="px-8 py-5 text-right">Thao tác</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-50">
+                {loading ? (
+                    <tr><td colSpan="5" className="px-8 py-20 text-center text-gray-400 font-bold uppercase tracking-widest animate-pulse">Đang tải dữ liệu...</td></tr>
+                ) : filteredPosts.length > 0 ? (
+                  filteredPosts.map((post) => (
+                    <tr key={post.id} className="hover:bg-red-50/30 transition-colors group">
+                      <td className="px-8 py-6 max-w-md">
+                        <div className="flex flex-col">
+                            <span className="font-black text-gray-800 text-base line-clamp-1 group-hover:text-red-700 transition-colors">{post.title}</span>
+                            <span className="text-[10px] font-bold text-gray-400 uppercase mt-1">ID: #{post.id}</span>
+                        </div>
+                      </td>
+                      <td className="px-8 py-6">
+                        <span className="bg-gray-100 text-gray-600 px-3 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-tighter border border-gray-200">
+                            {post.category?.name || "Chưa phân loại"}
+                        </span>
+                      </td>
+                      <td className="px-8 py-6 text-center">
+                        <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-tighter ${post.published ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'}`}>
+                          <span className={`w-1.5 h-1.5 rounded-full ${post.published ? 'bg-green-500' : 'bg-yellow-500'} animate-pulse`}></span>
+                          {post.published ? 'Đã xuất bản' : 'Bản nháp'}
+                        </span>
+                      </td>
+                      <td className="px-8 py-6 text-xs font-bold text-gray-500 uppercase tracking-tighter">
+                        {post.createdAt ? new Date(post.createdAt).toLocaleDateString('vi-VN') : "N/A"}
+                      </td>
+                      <td className="px-8 py-6">
+                        <div className="flex justify-end gap-2">
+                          <Link to={`/posts/${post.id}`} className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all" title="Xem bài viết">
+                            <ExternalLink size={18} />
+                          </Link>
+                          <Link to={`/edit-post/${post.id}`} className="p-2 text-gray-400 hover:text-red-700 hover:bg-red-50 rounded-lg transition-all" title="Sửa">
+                            <Edit size={18} />
+                          </Link>
+                          <button 
+                            onClick={() => handleDelete(post.id)}
+                            className="p-2 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-all" 
+                            title="Xóa"
+                          >
+                            <Trash2 size={18} />
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr><td colSpan="5" className="px-8 py-20 text-center text-gray-400 italic">Không tìm thấy bài viết nào.</td></tr>
+                )}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
