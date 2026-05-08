@@ -1,6 +1,6 @@
 # SPEC.md — Project Specification: Dân vận khéo điện tử
 
-> **Status**: `DRAFT` (Waiting for user confirmation)
+> **Status**: `FINALIZED`
 
 ## Vision
 Xây dựng một hệ thống "Dân vận khéo điện tử" chuyên nghiệp, hiện đại, mô phỏng giao diện báo điện tử (qdnd.vn), nhằm kết nối trực tuyến giữa Địa phương và Đơn vị quân đội, đồng thời là kênh truyền thông chính thống cho các hoạt động dân vận tại cơ sở.
