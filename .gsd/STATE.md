@@ -1,18 +1,15 @@
 # STATE.md — Project Memory
 
 ## Current Position
-- **Phase**: 1 (completed)
-- **Task**: All tasks complete
-- **Status**: Verified
+- **Phase**: 2
+- **Task**: Planning complete
+- **Status**: Ready for execution
 
 ## Last Session Summary
-Phase 1 executed successfully. 3 plans, 7 tasks completed.
-- Backend & Frontend skeletons created.
-- Database models & Repositories implemented.
-- Spring Security & JWT foundation established.
+Phase 1 complete. Phase 2 planned with 3 plans covering UI, News API, and CMS.
 
 ## Next Steps
-1. Proceed to Phase 2: Core Features - News & CMS
+1. /execute 2
 
 ## Key Decisions
 - Follow style of qdnd.vn.
