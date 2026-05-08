@@ -26,7 +26,7 @@
 - Chức năng xem tin, bình luận cho Người dùng.
 
 ### Phase 3: Digital Mass Mobilization (Dân vận khéo)
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Xử lý quy trình gửi và nhận yêu cầu hỗ trợ dân vận.
 - Module cho Địa phương: Gửi yêu cầu, theo dõi trạng thái.
 - Module cho Cán bộ: Phê duyệt yêu cầu, phản hồi.
