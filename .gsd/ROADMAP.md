@@ -19,7 +19,7 @@
 - Cấu hình Spring Security & JWT.
 
 ### Phase 2: Core Features - News & CMS
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Xây dựng giao diện báo chí và hệ thống quản lý tin bài.
 - Giao diện trang chủ phong cách qdnd.vn.
 - Chức năng đăng bài, sửa bài cho Cán bộ.
