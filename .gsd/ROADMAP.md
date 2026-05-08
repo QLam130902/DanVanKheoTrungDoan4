@@ -67,7 +67,7 @@
 ---
 
 ### Phase 6: News Experience, Dynamic Navigation & Interaction
-**Status**: ? Not Started
+**Status**: âœ… Completed
 **Objective**: Hoàn thi?n tr?i nghi?m d?c báo chi ti?t, di?u hu?ng thông minh theo vai trò và h? th?ng bình lu?n.
 **Depends on**: Phase 5
 
@@ -99,3 +99,16 @@
 - Admin có th? thêm m?i ho?c xóa các chuyên m?c báo chí.
 - Admin qu?n lý du?c danh sách tài kho?n ngu?i dùng.
 
+
+---
+
+### Phase 8: Cloudinary Media Integration
+**Status**: ? Not Started
+**Objective**: Tích h?p Cloudinary d? qu?n lý hình ?nh chuyên nghi?p, t?i uu hóa hi?u su?t và dung lu?ng Database.
+**Depends on**: Phase 7
+
+**Tasks**:
+- [ ] TBD (run /plan 8 to create)
+
+**Verification**:
+- TBD

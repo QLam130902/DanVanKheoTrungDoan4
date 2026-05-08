@@ -7,8 +7,8 @@
 
 ## Current Position
 - **Phase**: 6
-- **Task**: Planning complete
-- **Status**: Ready for execution
+- **Task**: Executing Plan 6.2
+- **Status**: Active (resumed 2026-05-08)
 
 ## Next Steps
 1. /execute 6
@@ -25,3 +25,5 @@
 ## Key Decisions
 - Follow style of qdnd.vn.
 - Roles: Local, Officer, User, Admin.
+
+- Ðã thêm Phase 8: Tích h?p Cloudinary d? t?i uu hóa luu tr? hình ?nh.
