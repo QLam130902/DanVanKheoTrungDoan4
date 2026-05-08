@@ -62,14 +62,14 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 ---
 
 ### Phase 7: Comprehensive CMS & Admin Management Dashboard
-**Status**: ⬜ Not Started
+**Status**: ✅ Completed
 **Objective**: Xây dựng trung tâm quản trị tin bài (CMS) và dashboard toàn diện cho Admin.
 **Depends on**: Phase 6
 
 **Tasks**:
-- [ ] Xây dựng Dashboard quản lý bài viết cho Cán bộ (Danh sách, Sửa, Xóa, Lưu nháp/Công khai).
-- [ ] Trang Quản trị tối cao (Admin): Quản lý User và Danh mục (Category) bài viết.
-- [ ] Triển khai chức năng Preview (Xem trước) bài viết trước khi xuất bản.
+- [x] Xây dựng Dashboard quản lý bài viết cho Cán bộ (Danh sách, Sửa, Xóa, Lưu nháp/Công khai).
+- [x] Trang Quản trị tối cao (Admin): Quản lý User và Danh mục (Category) bài viết.
+- [x] Triển khai chức năng Preview (Xem trước) bài viết trước khi xuất bản.
 
 **Verification**:
 - Cán bộ có thể chỉnh sửa hoặc ẩn bài viết đã đăng.
@@ -88,3 +88,4 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 
 **Verification**:
 - TBD
+
