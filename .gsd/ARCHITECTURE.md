@@ -15,8 +15,11 @@ graph TD
     subgraph "Auth & CMS System"
     Frontend -->|signin| AuthController
     Frontend -->|create post| PostController
-    PostController -->|find/create category by name| PostService
+    Frontend -->|post comment| CommentController
+    PostController -->|find/create category| PostService
+    CommentController -->|save comment| CommentService
     PostService --> DB
+    CommentService --> DB
     end
 ```
 
@@ -25,27 +28,32 @@ graph TD
 ### Frontend (React/Vite)
 - **Purpose:** Giao diện người dùng và quản trị bài viết.
 - **Location:** `frontend/`
-- **Key Services:** `auth.service.js` (quản lý JWT), `post.service.js` (giao tiếp API bài viết).
+- **Key Services:** 
+    - `auth.service.js`: Quản lý xác thực JWT.
+    - `post.service.js`: Giao tiếp API bài viết và danh mục.
+- **Styling:** Vanilla CSS kết hợp Tailwind v4 (Premium Military Red Theme).
 
 ### Backend (Spring Boot)
-- **Purpose:** Xử lý logic, bảo mật và lưu trữ dữ liệu.
+- **Purpose:** Xử lý logic nghiệp vụ, bảo mật và lưu trữ dữ liệu.
 - **Location:** `backend/`
-- **Key Controllers:** 
-    - `AuthController`: Quản lý đăng nhập và cấp phát JWT.
-    - `PostController`: Quản lý bài viết và chuyên mục.
+- **Key Modules:** 
+    - `com.danvankheo.security`: Cấu hình Spring Security & JWT.
+    - `com.danvankheo.controllers`: REST Endpoints cho Posts, Comments, Auth.
+    - `com.danvankheo.services`: Logic nghiệp vụ với xử lý `@Transactional`.
 
 ### Infrastructure (Docker)
 - **Purpose:** Chạy MySQL 8.0 và Java Runtime nhất quán.
-- **Location:** `docker-compose.yml`.
+- **Configuration:** `max_allowed_packet=1GB` (MySQL) để hỗ trợ nhúng ảnh Base64 lớn.
 
 ## Data Flow
 
-1. **Đăng nhập:** Người dùng gửi username/password -> Backend xác thực -> Trả về JWT.
-2. **Đăng bài:** Frontend gửi JSON (title, content, summary, category, image) -> Backend nhận diện Category theo tên (tự tạo nếu chưa có) -> Lưu vào DB.
-3. **Hiển thị:** Trang chủ truy vấn danh sách bài viết từ DB thông qua API công khai.
+1. **Xác thực:** Đăng nhập -> Backend cấp JWT -> Lưu localStorage tại Frontend.
+2. **Nội dung:** CreatePost gửi payload lớn (bao gồm Base64 image) -> Tomcat cho phép tối đa 50MB -> MySQL lưu trữ trong `LONGTEXT`.
+3. **Tương tác:** Đọc bài viết -> Fetch nội dung & bình luận -> PostComment tích hợp theo User định danh.
 
 ## Technical Debt
 
-- [ ] Chuyển cấu hình JWT Secret và Database vào biến môi trường (`.env`).
-- [ ] Bổ sung tính năng Upload ảnh trực tiếp lên server (thay vì chỉ dùng URL).
-- [ ] Implement phân trang (Pagination) cho danh sách bài viết.
+- [ ] **Phase 8:** Chuyển đổi từ Base64 Image sang Cloudinary để tối ưu hóa DB.
+- [ ] Implement phân trang (Pagination) cho danh sách bài viết trang chủ.
+- [ ] Bảo mật: Chuyển các thông tin nhạy cảm (JWT Secret, DB Pass) ra file `.env` thực sự (hiện đang hardcoded một phần).
+- [ ] Cải thiện xử lý lỗi (Error Boundaries) tại Frontend.

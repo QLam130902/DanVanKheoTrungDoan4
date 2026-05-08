@@ -13,33 +13,36 @@
 
 ## Dependencies
 
-### Backend (Maven)
+### Backend (Maven - pom.xml)
 | Package | Version | Purpose |
 |---------|---------|---------|
 | Spring Boot | 3.4.3 | Core Framework |
-| JJWT | 0.11.5 | Security (JWT) |
-| MySQL Connector | 9.2.0 | DB Driver |
-| Lombok | - | Boilerplate reduction |
+| Spring Security | 6.4.x | Authentication & Authorization |
+| JJWT | 0.11.5 | JWT Tokens |
+| MySQL Connector | 9.2.0 | Database Driver |
+| Lombok | - | Code reduction |
 
-### Frontend (NPM)
+### Frontend (NPM - package.json)
 | Package | Version | Purpose |
 |---------|---------|---------|
-| React | 18.3.1 | UI Library |
-| TailwindCSS | 4.2.4 | Styling |
-| Axios | 1.16.0 | API Requests |
-| React-Quill | 2.0.0 | CMS Editor |
+| React | 18.3.1 | Core UI Library |
+| TailwindCSS | 4.2.4 | Modern Styling |
+| Axios | 1.16.0 | HTTP Client |
+| React-Quill | 2.0.0 | Rich Text Editor (CMS) |
+| React-Router-Dom | 7.15.0 | Client-side Routing |
+| Lucide-React | 1.14.0 | Premium Icon Set |
 
-## Infrastructure
+## Infrastructure & Configuration
 
-| Service | Container Name | Port |
-|---------|----------------|------|
-| MySQL | danvankheo-mysql | 3307 |
-| Backend | danvankheo-backend | 8080 |
+| Component | Setting | Value | Purpose |
+|-----------|---------|-------|---------|
+| MySQL | max_allowed_packet | 1GB | Support large Base64 images |
+| Tomcat | max-http-post-size | 50MB | Support large JSON payloads |
+| Spring | max-file-size | 50MB | Support multipart uploads |
+| DB Port | Local / Container | 3307 / 3306 | MySQL Access |
 
-## Configuration
+## Integration Points
 
-| Variable | Current Value | Location |
-|----------|---------------|----------|
-| jwtSecret | Secure Long String | JwtUtils.java |
-| jwtExpirationMs | 86400000 | JwtUtils.java |
-| DB URL | jdbc:mysql://db:3306/... | docker-compose.yml |
+- **API Base:** `http://localhost:8080/api`
+- **Security:** Bearer Token (JWT) in Authorization header.
+- **Media:** Current Base64 Embedded (Plan: Migration to Cloudinary).
