@@ -1,6 +1,6 @@
 # ROADMAP.md
 
-> **Current Phase**: `Initializing`
+> **Current Phase**: `Phase 4: Admin Dashboard & Polish`
 > **Milestone**: v1.0 - Minimum Viable Product (MVP)
 
 ## Must-Haves (from SPEC)
@@ -32,8 +32,70 @@
 - Module cho CÃ¡n bá»™: PhÃª duyá»‡t yÃªu cáº§u, pháº£n há»“i.
 
 ### Phase 4: Admin Dashboard & Polish
-**Status**: â¬œ Not Started
+**Status**: âœ… Complete
 **Objective**: Quáº£n trá»‹ toÃ n diá»‡n há»‡ thá»‘ng vÃ  tá»‘i Æ°u hÃ³a UI/UX.
 - Dashboard cho Admin quáº£n lÃ½ User.
 - Tá»‘i Æ°u SEO & Responsive.
 - Kiá»ƒm thá»­ vÃ  Ä‘Ã³ng gÃ³i triá»ƒn khai.
+
+---
+
+### Phase 5: Há»‡ thá»‘ng XÃ¡c thá»±c & Quáº£n lÃ½ bÃ i viáº¿t (CMS)
+**Status**: âœ… Complete
+**Objective**: Triá»ƒn khai chá»©c nÄƒng ÄÄƒng nháº­p báº£o máº­t vÃ  há»‡ thá»‘ng Ä‘Äƒng bÃ i bÃ¡o thá»±c táº¿ cho CÃ¡n bá»™.
+**Depends on**: Phase 4
+
+**Tasks**:
+- [ ] Triá»ƒn khai JWT Authentication cho CÃ¡n bá»™.
+- [ ] XÃ¢y dá»±ng API vÃ  Form Ä‘Äƒng bÃ i (vá»›i Rich Text Editor).
+- [ ] Cáº­p nháº­t trang chá»§ Ä‘á»ƒ láº¥y dá»¯ liá»‡u bÃ i viáº¿t tá»« Database.
+
+**Verification**:
+- ÄÄƒng nháº­p thÃ nh cÃ´ng vá»›i tÃ i khoáº£n CÃ¡n bá»™.
+- BÃ i viáº¿t má»›i Ä‘Äƒng xuáº¥t hiá»‡n Ä‘Ãºng vá»‹ trÃ­ trÃªn trang chá»§.
+
+#### Danh sÃ¡ch tÃ i khoáº£n máº«u (Máº­t kháº©u: `123456`)
+| Username | Role | Email |
+|----------|------|-------|
+| `admin` | ROLE_ADMIN | admin@gmail.com |
+| `canbo` | ROLE_OFFICER | canbo@gmail.com |
+| `diaphuong` | ROLE_LOCAL | diaphuong@gmail.com |
+| `user` | ROLE_USER | user@gmail.com |
+
+
+
+---
+
+### Phase 6: News Experience, Dynamic Navigation & Interaction
+**Status**: ? Not Started
+**Objective**: Hoàn thi?n tr?i nghi?m d?c báo chi ti?t, di?u hu?ng thông minh theo vai trò và h? th?ng bình lu?n.
+**Depends on**: Phase 5
+
+**Tasks**:
+- [ ] Xây d?ng trang PostDetail.jsx (Hi?n th? n?i dung Rich Text, Bài vi?t liên quan, Tin m?i nh?t).
+- [ ] Tích h?p h? th?ng Bình lu?n (Comment) du?i m?i bài vi?t.
+- [ ] C?p nh?t Navbar d?ng: Hi?n th? nút 'G?i yêu c?u' cho Ğ?a phuong, nút 'Qu?n tr?' cho Cán b?/Admin.
+
+**Verification**:
+- Ğ?c du?c d?y d? n?i dung bài báo khi click t? trang ch?.
+- Navbar hi?n th? dúng ch?c nang theo t?ng Role sau khi dang nh?p.
+- Bình lu?n hi?n th? dúng du?i bài vi?t.
+
+
+---
+
+### Phase 7: Comprehensive CMS & Admin Management Dashboard
+**Status**: ? Not Started
+**Objective**: Xây d?ng trung tâm qu?n tr? tin bài (CMS) và dashboard toàn di?n cho Admin.
+**Depends on**: Phase 6
+
+**Tasks**:
+- [ ] Xây d?ng Dashboard qu?n lı bài vi?t cho Cán b? (Danh sách, S?a, Xóa, Luu nháp/Công khai).
+- [ ] Trang Qu?n tr? t?i cao (Admin): Qu?n lı User và Danh m?c (Category) bài vi?t.
+- [ ] Tri?n khai ch?c nang Preview (Xem tru?c) bài vi?t tru?c khi xu?t b?n.
+
+**Verification**:
+- Cán b? có th? ch?nh s?a ho?c ?n bài vi?t dã dang.
+- Admin có th? thêm m?i ho?c xóa các chuyên m?c báo chí.
+- Admin qu?n lı du?c danh sách tài kho?n ngu?i dùng.
+
