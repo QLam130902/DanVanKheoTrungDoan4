@@ -12,7 +12,7 @@
 ## Phases
 
 ### Phase 1: Foundation & Architecture
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Khởi tạo cấu trúc Backend & Frontend, thiết lập Database và bảo mật.
 - Khởi tạo Spring Boot (Java 17) & React (Vite).
 - Thiết kế Database Schema (Users, Roles, Posts, Requests).
