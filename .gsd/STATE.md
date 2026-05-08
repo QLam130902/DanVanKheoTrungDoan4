@@ -5,11 +5,13 @@
 - **Task**: All tasks complete
 - **Status**: Verified
 
-## Last Session Summary
-Codebase mapping complete & API stabilized.
-- Added Phase 6: News Experience & Interaction.
-- Added Phase 7: Comprehensive CMS & Admin Dashboard.
-- Roadmap updated to reflect full News Portal workflow.
+## Current Position
+- **Phase**: 6
+- **Task**: Planning complete
+- **Status**: Ready for execution
+
+## Next Steps
+1. /execute 6
 - Khởi chạy MySQL qua Docker (Port 3307).
 - Cấu hình Backend (Spring Boot) kết nối DB thành công.
 - Cấu hình Frontend (React/Vite) với Tailwind CSS v4 và xử lý lỗi hiển thị.
