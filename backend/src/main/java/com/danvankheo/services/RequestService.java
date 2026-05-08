@@ -37,4 +37,15 @@ public class RequestService {
     public List<MassMobilizationRequest> getAllRequests() {
         return requestRepository.findAll();
     }
+
+    public MassMobilizationRequest updateRequestStatus(Long id, String status, String responseMessage, String officerUsername) {
+        MassMobilizationRequest request = requestRepository.findById(id).orElseThrow();
+        User officer = userRepository.findByUsername(officerUsername).orElseThrow();
+        
+        request.setStatus(com.danvankheo.models.RequestStatus.valueOf(status));
+        request.setResponseMessage(responseMessage);
+        request.setAssignedOfficer(officer);
+        
+        return requestRepository.save(request);
+    }
 }

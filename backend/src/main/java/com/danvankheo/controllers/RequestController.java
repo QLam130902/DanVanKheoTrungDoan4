@@ -1,6 +1,7 @@
 package com.danvankheo.controllers;
 
 import com.danvankheo.dto.MobilizationRequestDTO;
+import com.danvankheo.dto.RequestStatusUpdateDTO;
 import com.danvankheo.models.MassMobilizationRequest;
 import com.danvankheo.services.RequestService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,5 +37,12 @@ public class RequestController {
     @PreAuthorize("hasRole('OFFICER') or hasRole('ADMIN')")
     public List<MassMobilizationRequest> getAllRequests() {
         return requestService.getAllRequests();
+    }
+
+    @PutMapping("/{id}/status")
+    @PreAuthorize("hasRole('OFFICER') or hasRole('ADMIN')")
+    public MassMobilizationRequest updateStatus(@PathVariable Long id, @RequestBody RequestStatusUpdateDTO dto) {
+        UserDetails userDetails = (UserDetails) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        return requestService.updateRequestStatus(id, dto.getStatus(), dto.getResponseMessage(), userDetails.getUsername());
     }
 }
