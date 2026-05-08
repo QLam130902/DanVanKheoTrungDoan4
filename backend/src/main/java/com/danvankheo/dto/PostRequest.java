@@ -7,7 +7,7 @@ public class PostRequest {
     private String title;
     private String content;
     private String summary;
-    private String thumbnailUrl;
-    private Long categoryId;
-    private boolean published;
+    private String image;
+    private String category;
+    private boolean published = true;
 }

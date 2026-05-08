@@ -27,15 +27,27 @@ public class PostService {
         return postRepository.findByPublishedTrueOrderByCreatedAtDesc();
     }
 
+    public Post getPostById(Long id) {
+        return postRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Error: Post not found."));
+    }
+
     public Post createPost(PostRequest postRequest, String username) {
         User author = userRepository.findByUsername(username).orElseThrow();
-        Category category = categoryRepository.findById(postRequest.getCategoryId()).orElseThrow();
+        
+        // Tìm hoặc tạo mới Category dựa trên tên
+        Category category = categoryRepository.findByName(postRequest.getCategory())
+                .orElseGet(() -> {
+                    Category newCat = new Category();
+                    newCat.setName(postRequest.getCategory());
+                    return categoryRepository.save(newCat);
+                });
 
         Post post = new Post();
         post.setTitle(postRequest.getTitle());
         post.setContent(postRequest.getContent());
         post.setSummary(postRequest.getSummary());
-        post.setThumbnailUrl(postRequest.getThumbnailUrl());
+        post.setThumbnailUrl(postRequest.getImage());
         post.setPublished(postRequest.isPublished());
         post.setCategory(category);
         post.setAuthor(author);

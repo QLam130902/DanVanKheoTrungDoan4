@@ -14,7 +14,7 @@ import java.util.Date;
 public class JwtUtils {
     private static final Logger logger = LoggerFactory.getLogger(JwtUtils.class);
 
-    @Value("${danvankheo.app.jwtSecret:SecretKeyToGenerateJWTsSecretKeyToGenerateJWTsSecretKeyToGenerateJWTs}")
+    @Value("${danvankheo.app.jwtSecret:ThisIsAVerySecureAndLongSecretKeyForDanVanKheoTrungDoan4Project2026ThisIsAVerySecureAndLongSecretKey}")
     private String jwtSecret;
 
     @Value("${danvankheo.app.jwtExpirationMs:86400000}")

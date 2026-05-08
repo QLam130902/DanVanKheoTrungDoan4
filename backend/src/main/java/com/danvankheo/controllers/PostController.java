@@ -13,7 +13,6 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/posts")
-@CrossOrigin(origins = "*")
 public class PostController {
     @Autowired
     private PostService postService;
@@ -21,6 +20,11 @@ public class PostController {
     @GetMapping
     public List<Post> getAllPosts() {
         return postService.getAllPublishedPosts();
+    }
+
+    @GetMapping("/{id}")
+    public Post getPostById(@PathVariable Long id) {
+        return postService.getPostById(id);
     }
 
     @PostMapping

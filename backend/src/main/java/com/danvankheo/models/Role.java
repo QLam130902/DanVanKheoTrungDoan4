@@ -18,4 +18,8 @@ public class Role {
     @Enumerated(EnumType.STRING)
     @Column(length = 20, unique = true)
     private RoleName name;
+
+    public Role(RoleName name) {
+        this.name = name;
+    }
 }

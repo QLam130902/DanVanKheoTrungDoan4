@@ -1,16 +1,44 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import AuthService from '../services/auth.service';
 
 const Header = () => {
+  const [currentUser, setCurrentUser] = useState(undefined);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const user = AuthService.getCurrentUser();
+    if (user) {
+      setCurrentUser(user);
+    }
+  }, []);
+
+  const logOut = () => {
+    AuthService.logout();
+    setCurrentUser(undefined);
+    navigate("/login");
+    window.location.reload();
+  };
+
   return (
     <header className="w-full">
       {/* Top Bar */}
-      <div className="bg-army-dark text-white py-1 px-4 text-sm flex justify-between items-center">
+      <div className="bg-white text-army-dark py-1 px-4 text-xs md:text-sm flex justify-between items-center border-b border-gray-100">
         <span>{new Date().toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
         <div className="flex gap-4">
-          <a href="#" className="hover:text-army-gold">Đăng nhập</a>
-          <a href="#" className="hover:text-army-gold">Liên hệ</a>
+          {currentUser ? (
+            <div className="flex gap-4 items-center">
+              <span className="font-bold border-r pr-4 border-gray-200">Chào, {currentUser.fullName || currentUser.username}</span>
+              <button onClick={logOut} className="hover:text-army-red transition-colors cursor-pointer">Đăng xuất</button>
+            </div>
+          ) : (
+            <Link to="/login" className="hover:text-army-red transition-colors">Đăng nhập</Link>
+          )}
+          <a href="#" className="hover:text-army-red transition-colors">Liên hệ</a>
         </div>
       </div>
+
+
 
       {/* Main Banner */}
       <div className="bg-army-red text-white py-6 px-4 md:px-8 flex flex-col md:flex-row items-center justify-between border-b-4 border-army-gold">

@@ -38,10 +38,3 @@ public class MassMobilizationRequest {
 
     private String responseMessage;
 }
-
-enum RequestStatus {
-    PENDING,
-    APPROVED,
-    REJECTED,
-    COMPLETED
-}
