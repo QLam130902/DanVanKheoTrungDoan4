@@ -1,4 +1,4 @@
-﻿# Lộ trình dự án Dân vận khéo (Trung đoàn 4)
+# Lộ trình dự án Dân vận khéo (Trung đoàn 4)
 
 Dưới đây là các giai đoạn phát triển chính để hoàn thiện hệ thống Cổng thông tin Dân vận khéo điện tử.
 
@@ -80,14 +80,17 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 
 ### Phase 8: Cloudinary Media Integration
 **Status**: ✅ Complete
-**Status**: ⬜ Not Started
 **Objective**: Tích hợp Cloudinary để quản lý hình ảnh chuyên nghiệp, tối ưu hóa hiệu suất và dung lượng Database.
 **Depends on**: Phase 7
 
 **Tasks**:
-- [ ] TBD (run /plan 8 to create)
+- [x] Thiết lập Cloudinary Service và Config trong Spring Boot Backend.
+- [x] Tạo MediaController với endpoint /api/media/upload được bảo mật.
+- [x] Nâng cấp trang CreatePost và EditPost hỗ trợ tải ảnh trực tiếp lên Cloudinary.
 
 **Verification**:
-- TBD
+- Ảnh được tải lên và lưu trữ thành công trên Cloudinary CDN.
+- Cơ sở dữ liệu chỉ lưu trữ URL thay vì dữ liệu ảnh nhị phân/Base64.
+- Chỉ người dùng có thẩm quyền mới có thể upload ảnh.
 
 
