@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import ReactQuill from 'react-quill';
 import 'react-quill/dist/quill.snow.css';
 import PostService from '../services/post.service';
-import AuthService from '../services/auth.service';
 import Layout from '../components/Layout';
+import MediaService from '../services/media.service';
 
 const CreatePost = () => {
   const [title, setTitle] = useState('');
@@ -13,6 +13,27 @@ const CreatePost = () => {
   const [category, setCategory] = useState('Quân sự');
   const [image, setImage] = useState('');
   const [showPreview, setShowPreview] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
+  const navigate = useNavigate();
+
+  const handleImageUpload = (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    setUploading(true);
+    MediaService.uploadImage(file).then(
+      (response) => {
+        setImage(response.data.url);
+        setUploading(false);
+      },
+      (error) => {
+        alert("Lỗi khi tải ảnh lên: " + error.message);
+        setUploading(false);
+      }
+    );
+  };
 
   const handleSubmit = (e, published = true) => {
     if (e) e.preventDefault();
@@ -115,19 +136,44 @@ const CreatePost = () => {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-black text-gray-700 mb-2 uppercase tracking-widest">Ảnh bìa (URL)</label>
-                  <input
-                    type="text"
-                    className="w-full px-5 py-4 border-2 border-gray-100 rounded-xl focus:outline-none focus:border-red-700 transition-all bg-gray-50 font-medium"
-                    placeholder="https://images.unsplash.com/..."
-                    value={image}
-                    onChange={(e) => setImage(e.target.value)}
-                  />
+                  <label className="block text-xs font-black text-gray-700 mb-2 uppercase tracking-widest">Ảnh bìa bài viết</label>
+                  <div className="relative">
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageUpload}
+                      className="hidden"
+                      id="image-upload"
+                      disabled={uploading}
+                    />
+                    <label 
+                      htmlFor="image-upload"
+                      className="flex items-center justify-center gap-3 w-full px-5 py-4 border-2 border-dashed border-gray-200 rounded-xl hover:border-red-700 hover:bg-red-50 transition-all cursor-pointer bg-gray-50 font-bold text-gray-500"
+                    >
+                      {uploading ? (
+                        <span className="flex items-center gap-2 animate-pulse text-red-700">
+                          <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
+                          Đang tải ảnh lên Cloudinary...
+                        </span>
+                      ) : (
+                        <>
+                          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                          {image ? "Thay đổi ảnh bìa" : "Chọn ảnh từ máy tính"}
+                        </>
+                      )}
+                    </label>
+                  </div>
+                  {image && (
+                    <div className="mt-2 flex items-center gap-2">
+                        <span className="text-[10px] text-green-600 font-bold uppercase tracking-widest">✓ Đã tải lên Cloudinary</span>
+                        <button onClick={() => setImage('')} className="text-[10px] text-red-600 font-bold uppercase tracking-widest hover:underline">Xóa ảnh</button>
+                    </div>
+                  )}
                 </div>
               </div>
 
               {image && (
-                <div className="w-full h-48 rounded-xl overflow-hidden border-2 border-gray-100 shadow-inner">
+                <div className="w-full h-64 rounded-xl overflow-hidden border-2 border-gray-100 shadow-xl">
                   <img src={image} alt="preview" className="w-full h-full object-cover" />
                 </div>
               )}
