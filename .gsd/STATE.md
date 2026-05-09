@@ -23,3 +23,4 @@ Một phiên làm việc bùng nổ với các kết quả cụ thể:
 1. /execute 8 - Bắt đầu triển khai hạ tầng Backend Cloudinary.
 2. Cài đặt API credentials vào application.properties.
 3. Nâng cấp Editor Frontend để hỗ trợ chọn file ảnh trực tiếp.
+

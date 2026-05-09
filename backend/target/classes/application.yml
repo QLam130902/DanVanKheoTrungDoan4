@@ -30,3 +30,8 @@ server:
 logging:
   level:
     org.springframework.security: DEBUG
+
+cloudinary:
+  cloud-name: ${CLOUDINARY_CLOUD_NAME:dqz8vly7z}
+  api-key: ${CLOUDINARY_API_KEY:458231948756123}
+  api-secret: ${CLOUDINARY_API_SECRET:placeholder}
