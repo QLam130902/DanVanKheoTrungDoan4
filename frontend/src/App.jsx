@@ -8,6 +8,9 @@ import SubmitRequest from './pages/SubmitRequest'
 import OfficerDashboard from './pages/OfficerDashboard'
 import AdminDashboard from './pages/AdminDashboard'
 import EditPost from './pages/EditPost'
+import ManageRequests from './pages/ManageRequests'
+import RequestDetails from './pages/RequestDetails'
+import LocalityHistory from './pages/LocalityHistory'
 import './index.css'
 
 function App() {
@@ -22,11 +25,12 @@ function App() {
         <Route path="/submit-request" element={<SubmitRequest />} />
         <Route path="/admin" element={<OfficerDashboard />} />
         <Route path="/admin-dashboard" element={<AdminDashboard />} />
+        <Route path="/manage-requests" element={<ManageRequests />} />
+        <Route path="/requests/:id" element={<RequestDetails />} />
+        <Route path="/locality-history" element={<LocalityHistory />} />
       </Routes>
     </Router>
   )
 }
-
-
 
 export default App

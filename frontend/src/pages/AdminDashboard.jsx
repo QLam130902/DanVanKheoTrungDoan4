@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import AuthService from '../services/auth.service';
 import AdminSidebar from '../components/AdminSidebar';
-import { Users, Tag, Trash2, ShieldAlert, Plus } from 'lucide-react';
+import { Users, Tag, Trash2, Plus } from 'lucide-react';
 
 const AdminDashboard = () => {
   const [users, setUsers] = useState([]);
@@ -11,12 +12,13 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true);
   const [newCategory, setNewCategory] = useState("");
 
+  const navigate = useNavigate();
   const currentUser = AuthService.getCurrentUser();
 
   const fetchUsers = async () => {
     try {
       const response = await axios.get("http://localhost:8080/api/admin/users", {
-        headers: { Authorization: `Bearer ${currentUser.token}` }
+        headers: { Authorization: `Bearer ${currentUser?.token}` }
       });
       setUsers(response.data);
     } catch (error) {
@@ -34,6 +36,14 @@ const AdminDashboard = () => {
   };
 
   useEffect(() => {
+    if (!currentUser) {
+      navigate('/login');
+      return;
+    }
+    if (!currentUser.roles?.includes('ROLE_ADMIN')) {
+      navigate('/admin');
+      return;
+    }
     if (activeTab === 'users') fetchUsers();
     else fetchCategories();
     setLoading(false);

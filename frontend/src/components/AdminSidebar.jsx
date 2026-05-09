@@ -1,5 +1,7 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
 import AuthService from '../services/auth.service';
-import { LayoutDashboard, FileText, PlusCircle, Users, LogOut, Home, Settings } from 'lucide-react';
+import { LayoutDashboard, PlusCircle, Users, LogOut, Home, Settings } from 'lucide-react';
 
 const AdminSidebar = () => {
   const currentUser = AuthService.getCurrentUser();

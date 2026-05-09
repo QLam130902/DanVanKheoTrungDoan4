@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import AdminSidebar from '../components/AdminSidebar';
 import PostService from '../services/post.service';
+import AuthService from '../services/auth.service';
 import { Plus, Edit, Trash2, ExternalLink, Search } from 'lucide-react';
 
 const OfficerDashboard = () => {
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
+  const navigate = useNavigate();
 
   const fetchPosts = () => {
     setLoading(true);
@@ -24,8 +26,13 @@ const OfficerDashboard = () => {
   };
 
   useEffect(() => {
+    const user = AuthService.getCurrentUser();
+    if (!user) {
+      navigate('/login');
+      return;
+    }
     fetchPosts();
-  }, []);
+  }, [navigate]);
 
   const handleDelete = (id) => {
     if (window.confirm("Bạn có chắc chắn muốn xóa bài viết này không? Hành động này không thể hoàn tác.")) {
