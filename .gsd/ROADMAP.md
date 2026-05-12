@@ -93,4 +93,28 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 - Cơ sở dữ liệu chỉ lưu trữ URL thay vì dữ liệu ảnh nhị phân/Base64.
 - Chỉ người dùng có thẩm quyền mới có thể upload ảnh.
 
+---
+
+### Phase 9: Nâng cấp trải nghiệm đọc bài báo (PostDetail UX Enhancement)
+**Status**: ✅ Completed
+**Objective**: Cải thiện toàn diện giao diện và trải nghiệm đọc tin tức tại trang `/posts/:postId`, từ định dạng metadata, thông tin tác giả thực tế, đến khả năng hiển thị ảnh trong bài viết chuẩn báo chí.
+**Depends on**: Phase 8
+
+---
+
+### Phase 10: Tối ưu hiển thị nội dung và Hình ảnh (Content & Media Polishing)
+**Status**: ✅ Completed
+**Objective**: Tinh chỉnh Typography (font Be Vietnam Pro) và đảm bảo hình ảnh hiển thị lấp đầy chiều rộng, giữ nguyên tỉ lệ (aspect ratio) để tăng tính thẩm mỹ và chuyên nghiệp.
+**Depends on**: Phase 9
+
+**Tasks**:
+- [x] **[Frontend CSS]** Cập nhật toàn bộ bài viết sang font "Be Vietnam Pro".
+- [x] **[Frontend CSS]** Cấu hình ảnh trong nội dung bài báo lấp đầy 100% chiều rộng khung nội dung, giữ nguyên tỉ lệ cạnh huyền (không bóp méo).
+
+**Verification**:
+- Toàn bộ nội dung bài báo hiển thị font "Be Vietnam Pro".
+- Ảnh trong bài báo luôn rộng bằng khung chứa (100% width) và không bị méo.
+
+
+
 

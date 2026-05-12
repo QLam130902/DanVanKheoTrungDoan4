@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import ReactQuill from 'react-quill';
-import 'react-quill/dist/quill.snow.css';
 import PostService from '../services/post.service';
 import Layout from '../components/Layout';
 import MediaService from '../services/media.service';
+import TiptapEditor from '../components/TiptapEditor';
 
 const CreatePost = () => {
   const [title, setTitle] = useState('');
@@ -12,6 +11,7 @@ const CreatePost = () => {
   const [content, setContent] = useState('');
   const [category, setCategory] = useState('Quân sự');
   const [image, setImage] = useState('');
+  const [byline, setByline] = useState('');
   const [showPreview, setShowPreview] = useState(false);
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -39,7 +39,7 @@ const CreatePost = () => {
     if (e) e.preventDefault();
     setLoading(true);
 
-    PostService.createPost(title, content, summary, category, image, published).then(
+    PostService.createPost(title, content, summary, category, image, published, byline).then(
       () => {
         alert(published ? "Đăng bài thành công!" : "Đã lưu bản nháp!");
         navigate("/admin");
@@ -85,9 +85,16 @@ const CreatePost = () => {
                   </div>
                 )}
                 
-                <div className="prose prose-red max-w-none">
-                  <div dangerouslySetInnerHTML={{ __html: content || "<p className='text-gray-400 italic'>Nội dung bài viết chưa được nhập...</p>" }} />
-                </div>
+                <div
+                  className="article-content prose prose-red max-w-none"
+                  dangerouslySetInnerHTML={{ __html: content || "<p class='text-gray-400 italic'>Nội dung bài viết chưa được nhập...</p>" }}
+                />
+
+                {byline && (
+                  <div className="mt-8 pt-6 border-t border-gray-100 text-right">
+                    <span className="font-bold text-lg text-gray-800">{byline}</span>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -108,6 +115,7 @@ const CreatePost = () => {
           
           <form onSubmit={(e) => handleSubmit(e, true)} className="p-8 md:p-12 space-y-8">
             <div className="space-y-6">
+              {/* Tiêu đề */}
               <div>
                 <label className="block text-xs font-black text-gray-700 mb-2 uppercase tracking-widest">Tiêu đề bài viết</label>
                 <input
@@ -121,6 +129,7 @@ const CreatePost = () => {
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                {/* Chuyên mục */}
                 <div>
                   <label className="block text-xs font-black text-gray-700 mb-2 uppercase tracking-widest">Chuyên mục</label>
                   <select 
@@ -135,6 +144,8 @@ const CreatePost = () => {
                     <option value="Hoạt động phong trào">Hoạt động phong trào</option>
                   </select>
                 </div>
+
+                {/* Ảnh bìa */}
                 <div>
                   <label className="block text-xs font-black text-gray-700 mb-2 uppercase tracking-widest">Ảnh bìa bài viết</label>
                   <div className="relative">
@@ -153,7 +164,7 @@ const CreatePost = () => {
                       {uploading ? (
                         <span className="flex items-center gap-2 animate-pulse text-red-700">
                           <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                          Đang tải ảnh lên Cloudinary...
+                          Đang tải lên Cloudinary...
                         </span>
                       ) : (
                         <>
@@ -166,18 +177,20 @@ const CreatePost = () => {
                   {image && (
                     <div className="mt-2 flex items-center gap-2">
                         <span className="text-[10px] text-green-600 font-bold uppercase tracking-widest">✓ Đã tải lên Cloudinary</span>
-                        <button onClick={() => setImage('')} className="text-[10px] text-red-600 font-bold uppercase tracking-widest hover:underline">Xóa ảnh</button>
+                        <button onClick={() => setImage('')} type="button" className="text-[10px] text-red-600 font-bold uppercase tracking-widest hover:underline">Xóa ảnh</button>
                     </div>
                   )}
                 </div>
               </div>
 
+              {/* Preview ảnh bìa */}
               {image && (
                 <div className="w-full h-64 rounded-xl overflow-hidden border-2 border-gray-100 shadow-xl">
                   <img src={image} alt="preview" className="w-full h-full object-cover" />
                 </div>
               )}
 
+              {/* Tóm tắt */}
               <div>
                 <label className="block text-xs font-black text-gray-700 mb-2 uppercase tracking-widest">Tóm tắt ngắn</label>
                 <textarea
@@ -189,28 +202,30 @@ const CreatePost = () => {
                 ></textarea>
               </div>
 
+              {/* Nội dung - Tiptap Editor */}
               <div>
-                <label className="block text-xs font-black text-gray-700 mb-2 uppercase tracking-widest">Nội dung chi tiết</label>
-                <div className="rounded-xl overflow-hidden border-2 border-gray-100 min-h-[400px]">
-                  <ReactQuill 
-                    theme="snow" 
-                    value={content} 
-                    onChange={setContent}
-                    className="h-full quill-editor"
-                    modules={{
-                        toolbar: [
-                            [{ 'header': [1, 2, 3, false] }],
-                            ['bold', 'italic', 'underline', 'strike', 'blockquote'],
-                            [{'list': 'ordered'}, {'list': 'bullet'}],
-                            ['link', 'image'],
-                            ['clean']
-                        ],
-                    }}
-                  />
-                </div>
+                <label className="block text-xs font-black text-gray-700 mb-2 uppercase tracking-widest">
+                  Nội dung chi tiết
+                </label>
+                <TiptapEditor value={content} onChange={setContent} />
+              </div>
+
+              {/* Tên tác giả thực tế (Byline) */}
+              <div>
+                <label className="block text-xs font-black text-gray-700 mb-2 uppercase tracking-widest">
+                  Tác giả bài viết <span className="text-gray-400 font-normal normal-case">(tùy chọn — hiển thị cuối bài, VD: Bạch Thiết, Hiệp Hào)</span>
+                </label>
+                <input
+                  type="text"
+                  className="w-full px-5 py-4 border-2 border-gray-100 rounded-xl focus:outline-none focus:border-red-700 transition-all bg-gray-50 font-medium placeholder:text-gray-300"
+                  placeholder="VD: Bạch Thiết, Hiệp Hào"
+                  value={byline}
+                  onChange={(e) => setByline(e.target.value)}
+                />
               </div>
             </div>
 
+            {/* Action Buttons */}
             <div className="pt-10 border-t-2 border-gray-50 grid grid-cols-1 md:grid-cols-3 gap-4">
               <button
                 type="submit"

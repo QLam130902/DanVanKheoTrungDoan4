@@ -1,0 +1,145 @@
+/* ===== TIPTAP EDITOR STYLES ===== */
+
+/* Editor content area */
+.tiptap-content {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.85;
+  color: #1a1a1a;
+}
+
+/* Placeholder */
+.tiptap-content p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #adb5bd;
+  pointer-events: none;
+  height: 0;
+  font-style: italic;
+}
+
+/* Headings */
+.tiptap-content h1 {
+  font-size: 2rem;
+  font-weight: 900;
+  margin: 1.5rem 0 0.75rem;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+.tiptap-content h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 1.25rem 0 0.6rem;
+  border-left: 4px solid #b91c1c;
+  padding-left: 0.75rem;
+}
+.tiptap-content h3 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 1rem 0 0.5rem;
+  color: #374151;
+}
+
+/* Paragraphs */
+.tiptap-content p {
+  margin: 0.75rem 0;
+}
+
+/* Lists */
+.tiptap-content ul { list-style: disc; padding-left: 1.5rem; }
+.tiptap-content ol { list-style: decimal; padding-left: 1.5rem; }
+.tiptap-content li { margin: 0.25rem 0; }
+
+/* Image caption wrapper in editor */
+.image-caption-wrapper {
+  display: block;
+}
+
+/* Selected node highlight */
+.ProseMirror-selectednode .image-caption-wrapper img {
+  outline: 3px solid #b91c1c;
+  border-radius: 8px;
+}
+
+/* ===== ARTICLE VIEW STYLES (PostDetail page) ===== */
+
+.article-content {
+  font-family: 'Be Vietnam Pro', sans-serif;
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: #1f2937;
+  text-align: justify;
+  hyphens: auto;
+}
+
+.article-content p {
+  margin-bottom: 1.25rem;
+  text-align: justify;
+}
+
+.article-content h1,
+.article-content h2,
+.article-content h3 {
+  text-align: left;
+  font-weight: 800;
+  margin: 2rem 0 1rem;
+  color: #111827;
+}
+
+.article-content h2 {
+  font-size: 1.5rem;
+  border-left: 4px solid #b91c1c;
+  padding-left: 0.75rem;
+}
+
+/* Image with caption trong bài viết */
+.article-content figure[data-type="image-with-caption"] {
+  margin: 2rem auto;
+  width: 100%;
+  text-align: center;
+}
+
+.article-content figure[data-type="image-with-caption"] img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  display: block;
+  margin: 0 auto;
+}
+
+.article-content figure[data-type="image-with-caption"] figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: #6b7280;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Ảnh thông thường (nếu có) */
+.article-content img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  margin: 1.5rem auto;
+  display: block;
+}
+
+/* Bold và italic */
+.article-content strong { font-weight: 700; }
+.article-content em { font-style: italic; }
+
+/* Links */
+.article-content a {
+  color: #b91c1c;
+  text-decoration: underline;
+}
+
+/* Lists */
+.article-content ul { list-style: disc; padding-left: 1.75rem; margin: 1rem 0; }
+.article-content ol { list-style: decimal; padding-left: 1.75rem; margin: 1rem 0; }
+.article-content li { margin: 0.4rem 0; text-align: left; }

@@ -9,5 +9,6 @@ public class PostRequest {
     private String summary;
     private String image;
     private String category;
+    private String byline;
     private boolean published = true;
 }

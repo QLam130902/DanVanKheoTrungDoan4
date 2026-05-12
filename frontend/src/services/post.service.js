@@ -12,7 +12,7 @@ class PostService {
     return axios.get(`${API_URL}/${id}`);
   }
 
-  createPost(title, content, summary, category, image, published = true) {
+  createPost(title, content, summary, category, image, published = true, byline = '') {
     const user = authService.getCurrentUser();
     
     return axios.post(API_URL, {
@@ -21,7 +21,8 @@ class PostService {
       summary,
       category,
       image,
-      published
+      published,
+      byline
     }, {
       headers: {
         'Authorization': 'Bearer ' + user.token
@@ -36,7 +37,7 @@ class PostService {
     });
   }
 
-  updatePost(id, title, content, summary, category, image, published) {
+  updatePost(id, title, content, summary, category, image, published, byline = '') {
     const user = authService.getCurrentUser();
     return axios.put(`${API_URL}/${id}`, {
       title,
@@ -44,7 +45,8 @@ class PostService {
       summary,
       category,
       image,
-      published
+      published,
+      byline
     }, {
       headers: { 'Authorization': 'Bearer ' + user.token }
     });

@@ -1,9 +1,24 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
-import { Calendar, User, Tag, ArrowLeft, Share2, Printer } from 'lucide-react';
+import { Calendar, User, ArrowLeft, Share2, Printer } from 'lucide-react';
 import Layout from '../components/Layout';
 import CommentSection from '../components/CommentSection';
+import '../components/TiptapEditor.css';
+
+// Hàm định dạng ngày tiếng Việt: "Thứ bảy, 02/05/2026, 07:19"
+const formatDateVN = (dateStr) => {
+  if (!dateStr) return 'Đang cập nhật';
+  const date = new Date(dateStr);
+  const dayNames = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
+  const dayName = dayNames[date.getDay()];
+  const dd = String(date.getDate()).padStart(2, '0');
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const yyyy = date.getFullYear();
+  const hh = String(date.getHours()).padStart(2, '0');
+  const min = String(date.getMinutes()).padStart(2, '0');
+  return `${dayName}, ${dd}/${mm}/${yyyy}, ${hh}:${min}`;
+};
 
 const PostDetail = () => {
   const { id } = useParams();
@@ -51,7 +66,7 @@ const PostDetail = () => {
   return (
     <Layout>
       <div className="bg-gray-50 min-h-screen pb-20">
-        {/* Breadcrumb / Navigation */}
+        {/* Breadcrumb */}
         <div className="bg-white border-b border-gray-100 py-3">
           <div className="container mx-auto px-4">
             <div className="flex items-center gap-2 text-xs font-bold text-gray-400 uppercase tracking-widest">
@@ -62,13 +77,14 @@ const PostDetail = () => {
           </div>
         </div>
 
-        {/* Hero Section */}
+        {/* Hero: Tiêu đề & Metadata */}
         <div className="w-full bg-white pt-8 pb-12">
           <div className="container mx-auto px-4 max-w-5xl">
             <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-[1.1] mb-8 tracking-tighter">
               {post.title}
             </h1>
             
+            {/* Metadata — chỉ hiển thị người đăng và ngày tháng, ẨN Tag */}
             <div className="flex flex-wrap items-center justify-between gap-6 border-y border-gray-100 py-6">
               <div className="flex flex-wrap gap-8 text-gray-600 text-xs font-black uppercase tracking-tighter">
                 <div className="flex items-center">
@@ -77,12 +93,9 @@ const PostDetail = () => {
                 </div>
                 <div className="flex items-center border-l pl-8 border-gray-200">
                   <Calendar size={14} className="mr-2 text-red-700" />
-                  <span>{post.createdAt ? new Date(post.createdAt).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric' }) : "Đang cập nhật"}</span>
+                  <span>{formatDateVN(post.createdAt)}</span>
                 </div>
-                <div className="flex items-center border-l pl-8 border-gray-200">
-                  <Tag size={14} className="mr-2 text-red-700" />
-                  <span className="text-red-700">{post.category?.name || 'Tin tức'}</span>
-                </div>
+                {/* Tag đã bị ẩn — đã hiển thị qua Breadcrumb phía trên */}
               </div>
               
               <div className="flex gap-3">
@@ -97,10 +110,10 @@ const PostDetail = () => {
           </div>
         </div>
 
-        {/* Main Content Area */}
+        {/* Main Content */}
         <div className="container mx-auto px-4 max-w-5xl -mt-6">
           <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100">
-            {/* Featured Image */}
+            {/* Ảnh bìa */}
             <div className="w-full aspect-video overflow-hidden">
               <img 
                 src={post.thumbnailUrl || "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0"} 
@@ -110,27 +123,25 @@ const PostDetail = () => {
             </div>
 
             <div className="p-8 md:p-16">
-              {/* Summary */}
-              {post.summary && (
-                <div className="bg-red-50/50 rounded-xl p-8 mb-12 border-l-8 border-red-700 shadow-inner">
-                  <p className="italic text-xl md:text-2xl text-gray-800 leading-relaxed font-bold font-serif">
-                    "{post.summary}"
-                  </p>
-                </div>
-              )}
+              {/* "Nhấn mạnh bài báo" (Summary block) đã bị ẩn theo yêu cầu */}
 
-              {/* HTML Content */}
+              {/* Nội dung HTML từ Tiptap — căn đều 2 bên */}
               <div 
-                className="article-content prose prose-xl prose-red max-w-none text-gray-800 leading-[1.8] font-medium"
+                className="article-content"
                 dangerouslySetInnerHTML={{ __html: post.content }}
               />
 
-              <div className="mt-20 pt-10 border-t-2 border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
-                <div className="flex items-center gap-3">
-                  <span className="text-xs font-black text-gray-400 uppercase tracking-widest">Từ khóa:</span>
-                  <span className="bg-red-700 text-white text-[10px] font-black px-4 py-1.5 rounded uppercase tracking-tighter">{post.category?.name}</span>
-                  <span className="bg-gray-800 text-white text-[10px] font-black px-4 py-1.5 rounded uppercase tracking-tighter">Dân vận khéo</span>
+              {/* Byline — Tên tác giả thực tế, góc phải cuối bài */}
+              {post.byline && (
+                <div className="mt-10 text-right">
+                  <span className="font-bold text-[1.15rem] text-gray-800 tracking-wide">
+                    {post.byline}
+                  </span>
                 </div>
+              )}
+
+              {/* Footer */}
+              <div className="mt-12 pt-8 border-t-2 border-gray-100 flex justify-end">
                 <div className="text-[10px] font-black text-gray-300 uppercase tracking-widest">
                   Bản quyền © {new Date().getFullYear()} Trung đoàn 4
                 </div>
@@ -138,10 +149,10 @@ const PostDetail = () => {
             </div>
           </div>
 
-          {/* Comment Section */}
+          {/* Bình luận */}
           <CommentSection postId={id} />
 
-          {/* Related News Placeholder */}
+          {/* Tin liên quan */}
           <div className="mt-16">
             <h4 className="text-xl font-black text-gray-800 uppercase tracking-tighter mb-8 border-b-4 border-red-700 inline-block pb-2">Tin liên quan</h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 opacity-50 grayscale pointer-events-none">

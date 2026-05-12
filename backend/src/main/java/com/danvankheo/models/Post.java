@@ -28,6 +28,10 @@ public class Post {
     @Column(columnDefinition = "TEXT")
     private String thumbnailUrl;
 
+    @Column(length = 255)
+    private String byline; // Tên tác giả thực tế, VD: "Bạch Thiết, Hiệp Hào"
+
+
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "author_id")
     private User author;

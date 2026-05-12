@@ -25,8 +25,9 @@ public class MediaController {
         try {
             String url = cloudinaryService.uploadImage(file);
             return ResponseEntity.ok(Collections.singletonMap("url", url));
-        } catch (IOException e) {
-            return ResponseEntity.status(500).body(Collections.singletonMap("error", "Lỗi khi tải ảnh lên: " + e.getMessage()));
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseEntity.status(500).body(Collections.singletonMap("error", "Lỗi hệ thống: " + e.getMessage()));
         }
     }
 }

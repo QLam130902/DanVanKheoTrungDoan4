@@ -72,6 +72,7 @@ public class PostService {
             post.setContent(postRequest.getContent());
             post.setSummary(postRequest.getSummary());
             post.setThumbnailUrl(postRequest.getImage());
+            post.setByline(postRequest.getByline());
             post.setPublished(postRequest.isPublished());
             post.setCategory(category);
             post.setAuthor(author);
@@ -108,6 +109,7 @@ public class PostService {
         post.setContent(postRequest.getContent());
         post.setSummary(postRequest.getSummary());
         post.setThumbnailUrl(postRequest.getImage());
+        post.setByline(postRequest.getByline());
         post.setPublished(postRequest.isPublished());
 
         // Xử lý Category
