@@ -112,7 +112,7 @@ const PostDetail = () => {
                     </div>
                     <div className="flex items-center border-l border-gray-200">
                       <Calendar size={14} className="mr-2 text-red-700" />
-                      <span>{formatDateTimeVN(post.createdAt)}</span>
+                      <span>{formatDateTimeVN(post.createdAt, true)}</span>
                     </div>
                   </div>
                   <div className="flex gap-2">

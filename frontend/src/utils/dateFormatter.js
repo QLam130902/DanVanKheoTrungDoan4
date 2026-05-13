@@ -5,8 +5,17 @@
  * @param {string|Date} dateStr - Chuỗi ngày hoặc đối tượng Date
  * @returns {string} - Chuỗi ngày đã định dạng
  */
-export const formatDateTimeVN = (dateStr) => {
-  const date = dateStr ? new Date(dateStr) : new Date();
+export const formatDateTimeVN = (dateStr, fullFormat = false) => {
+  let date;
+  if (dateStr) {
+    if (typeof dateStr === 'string' && !dateStr.includes('Z') && !dateStr.includes('+')) {
+      date = new Date(dateStr + 'Z');
+    } else {
+      date = new Date(dateStr);
+    }
+  } else {
+    date = new Date();
+  }
   
   if (isNaN(date.getTime())) return 'Ngày không hợp lệ';
 
@@ -20,7 +29,11 @@ export const formatDateTimeVN = (dateStr) => {
   const hh = String(date.getHours()).padStart(2, '0');
   const min = String(date.getMinutes()).padStart(2, '0');
 
-  return `${dayName}, ${dd}/${mm}/${yyyy} | ${hh}:${min} GMT+7`;
+  if (fullFormat) {
+    return `${dayName}, ${dd}/${mm}/${yyyy} | ${hh}:${min} GMT+7`;
+  }
+  
+  return `${dd}/${mm}/${yyyy} | ${hh}:${min}`;
 };
 
 export default formatDateTimeVN;

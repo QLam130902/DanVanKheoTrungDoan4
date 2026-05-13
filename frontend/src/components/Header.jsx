@@ -39,7 +39,7 @@ const Header = () => {
 
         {/* Ngày tháng */}
         <div className="font-medium text-gray-500 text-xs md:text-sm">
-          {formatDateTimeVN()}
+          {formatDateTimeVN(undefined, true)}
         </div>
       </div>
 
