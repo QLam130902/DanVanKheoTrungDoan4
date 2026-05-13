@@ -95,10 +95,9 @@ const PostDetail = () => {
                     alt={post.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
                   />
-                  {/* Overlay chỉ để layout text */}
-                  <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-10">
-                    <div className="bg-black/40 backdrop-blur-md p-6 rounded-2xl max-w-[90%] w-fit border border-white/10 shadow-2xl">
-                      <h1 className="text-3xl md:text-5xl font-black text-white leading-[1.2] tracking-tight drop-shadow-lg">
+                  <div className="absolute inset-0 flex flex-col justify-end p-4 md:p-8">
+                    <div className="bg-black/40 backdrop-blur-md p-4 rounded-xl max-w-[70%] w-fit border border-white/10 shadow-2xl">
+                      <h1 className="text-xl md:text-3xl font-black text-white leading-tight tracking-tight drop-shadow-lg text-justify">
                         {post.title}
                       </h1>
                     </div>
