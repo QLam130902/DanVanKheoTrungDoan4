@@ -162,3 +162,16 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 
 **Verification**:
 - TBD
+
+---
+
+### Phase 14: Tối ưu hiển thị ảnh bìa và tiêu đề tiêu điểm
+**Status**: ⬜ Not Started
+**Objective**: Loại bỏ lớp phủ tối màu trên ảnh bìa để giữ nguyên độ sáng gốc, đồng thời thêm lớp nền bán trong suốt riêng cho phần chữ để đảm bảo tính dễ đọc và thẩm mỹ.
+**Depends on**: Phase 13
+
+**Tasks**:
+- [ ] TBD (run /plan 14 to create)
+
+**Verification**:
+- TBD
