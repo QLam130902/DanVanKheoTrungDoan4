@@ -93,13 +93,15 @@ const PostDetail = () => {
                   <img
                     src={post.thumbnailUrl || "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0"}
                     alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 opacity-90"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
                   />
-                  {/* Overlay Gradient từ dưới lên */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 md:p-10">
-                    <h1 className="text-3xl md:text-5xl font-black text-white leading-[1.2] tracking-tight drop-shadow-lg">
-                      {post.title}
-                    </h1>
+                  {/* Overlay chỉ để layout text */}
+                  <div className="absolute inset-0 flex flex-col justify-end p-6 md:p-10">
+                    <div className="bg-black/40 backdrop-blur-md p-6 rounded-2xl max-w-[90%] w-fit border border-white/10 shadow-2xl">
+                      <h1 className="text-3xl md:text-5xl font-black text-white leading-[1.2] tracking-tight drop-shadow-lg">
+                        {post.title}
+                      </h1>
+                    </div>
                   </div>
                 </div>
 
