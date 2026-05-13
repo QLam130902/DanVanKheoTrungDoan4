@@ -1,9 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { Menu } from 'lucide-react';
 import AuthService from '../services/auth.service';
+import { formatDateTimeVN } from '../utils/dateFormatter';
 
 const Header = () => {
   const [currentUser, setCurrentUser] = useState(undefined);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -26,73 +29,65 @@ const Header = () => {
 
   return (
     <header className="w-full">
-      {/* Top Bar */}
-      <div className="bg-white text-gray-800 py-2 px-4 text-xs md:text-sm flex justify-between items-center border-b border-gray-100 shadow-sm">
-        <span className="font-medium text-gray-500">{new Date().toLocaleDateString('vi-VN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-        <div className="flex gap-4">
-          {currentUser ? (
-            <div className="flex gap-4 items-center">
-              <span className="font-bold text-red-700 border-r pr-4 border-gray-200 uppercase tracking-tighter">Chào, {currentUser.fullName || currentUser.username}</span>
-              <button onClick={logOut} className="hover:text-red-800 transition-colors cursor-pointer font-medium text-gray-600">Đăng xuất</button>
-            </div>
-          ) : (
-            <Link to="/login" className="hover:text-red-700 transition-colors font-medium text-gray-600">Đăng nhập</Link>
-          )}
-          <a href="#" className="hover:text-red-700 transition-colors font-medium text-gray-600">Liên hệ</a>
+      {/* Khối Logo ở trên cùng */}
+      <div className="bg-white py-2 px-4 md:px-8 max-w-7xl mx-auto flex flex-col items-end relative">
+        <div className="w-full flex justify-center">
+          <Link to="/" className="w-[50%] md:w-[50%] flex justify-center">
+            <img src="/logo-header.png" alt="Dân vận khéo điện tử Trung đoàn 4" className="w-full h-auto object-contain drop-shadow-sm" />
+          </Link>
+        </div>
+
+        {/* Ngày tháng */}
+        <div className="font-medium text-gray-500 text-xs md:text-sm">
+          {formatDateTimeVN()}
         </div>
       </div>
 
-      {/* Main Banner */}
-      <div className="bg-red-700 text-white py-8 px-4 md:px-8 flex flex-col md:flex-row items-center justify-between border-b-4 border-yellow-500 relative overflow-hidden">
-        {/* Subtle pattern overlay */}
-        <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://www.transparenttextures.com/patterns/carbon-fibre.png')]"></div>
-        
-        <div className="flex items-center gap-6 mb-6 md:mb-0 relative z-10">
-          <div className="w-20 h-20 bg-white rounded-xl shadow-lg flex items-center justify-center text-red-700 font-black text-3xl transform -rotate-3 border-2 border-yellow-500">
-            TĐ4
-          </div>
-          <div>
-            <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tighter leading-none mb-1">Dân vận khéo điện tử</h1>
-            <p className="text-yellow-400 font-bold italic text-sm md:text-base tracking-wide">Trung đoàn bộ binh 4 - Sư đoàn bộ binh 5</p>
-          </div>
-        </div>
-        <div className="text-center md:text-right relative z-10">
-          <p className="text-xl md:text-2xl font-serif italic font-bold text-yellow-100 leading-tight">"Kiên cường bám trụ,<br className="hidden md:block" /> lẫy lừng chiến công"</p>
-        </div>
-      </div>
+      {/* Thanh Top-bar (Navigation + User Menu) */}
+      <nav className="bg-red-700 shadow-xl sticky top-0 z-50 border-b-4 border-yellow-500">
+        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-10">
 
-      {/* Navigation */}
-      <nav className="bg-white shadow-xl sticky top-0 z-50 border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 flex justify-between items-center h-14">
-          <ul className="flex gap-8 font-bold text-gray-800 uppercase text-xs md:text-sm h-full items-center">
-            <li className="h-full flex items-center border-b-4 border-red-700 text-red-700 hover:text-red-700 cursor-pointer transition-all">
+          {/* Trái: Menu chính */}
+          <ul className="flex gap-6 md:gap-8 font-bold text-white uppercase text-xs md:text-sm h-full items-center">
+            <li className="h-full flex items-center border-b-4 border-yellow-400 text-yellow-400 cursor-pointer transition-all">
               <Link to="/">Trang chủ</Link>
             </li>
-            <li className="hover:text-red-700 cursor-pointer transition-colors">Dân vận khéo</li>
-            <li className="hover:text-red-700 cursor-pointer transition-colors">Tin tức</li>
-            
-            {(showOfficerBoard || showAdminBoard) && (
-              <li className="hover:text-red-700 cursor-pointer transition-colors">
-                <Link to="/create-post">Tạo bài viết</Link>
-              </li>
-            )}
+            <li className="hover:text-yellow-400 cursor-pointer transition-colors">Dân vận khéo</li>
+            <li className="hover:text-yellow-400 cursor-pointer transition-colors">Tin tức</li>
           </ul>
 
-          <div className="flex items-center gap-3">
-            {showLocalBoard && (
-              <Link to="/submit-request" className="bg-red-700 text-white text-[10px] md:text-xs px-5 py-2.5 rounded shadow-lg hover:bg-red-800 transition-all font-black uppercase tracking-tighter">
-                Gửi yêu cầu hỗ trợ
-              </Link>
-            )}
-            {showOfficerBoard && !showAdminBoard && (
-              <Link to="/admin" className="bg-gray-800 text-white text-[10px] md:text-xs px-5 py-2.5 rounded shadow-lg hover:bg-black transition-all font-black uppercase tracking-tighter">
-                Bản tin của tôi
-              </Link>
-            )}
-            {showAdminBoard && (
-              <Link to="/admin" className="bg-red-700 text-white text-[10px] md:text-xs px-5 py-2.5 rounded shadow-lg hover:bg-red-800 transition-all font-black uppercase tracking-tighter">
-                Quản trị CMS
-              </Link>
+          {/* Phải: Chào Admin + Menu */}
+          <div className="flex items-center gap-4">
+            {currentUser ? (
+              <div className="flex gap-3 items-center relative">
+                <span className="font-bold text-white pr-2 uppercase tracking-tighter hidden md:block">Chào, {currentUser.fullName || currentUser.username}</span>
+                <button
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  className="p-1.5 hover:bg-red-800 rounded transition-colors border border-red-600/50"
+                  title="Menu chức năng"
+                >
+                  <Menu size={18} className="text-white" />
+                </button>
+
+                {/* Dropdown Menu */}
+                {isMenuOpen && (
+                  <div className="absolute top-full right-0 mt-2 w-48 bg-white border border-gray-100 rounded-lg shadow-xl py-2 z-50 overflow-hidden text-gray-800">
+                    {(showOfficerBoard || showAdminBoard) && (
+                      <>
+                        <Link to="/create-post" className="block px-4 py-2.5 text-sm font-medium hover:bg-gray-50 hover:text-red-700 transition-colors">Thêm bài viết</Link>
+                        <Link to="/admin" className="block px-4 py-2.5 text-sm font-medium hover:bg-gray-50 hover:text-red-700 transition-colors">Trang quản trị</Link>
+                        <div className="border-t border-gray-100 my-1"></div>
+                      </>
+                    )}
+                    <button onClick={logOut} className="w-full text-left px-4 py-2.5 text-sm font-medium hover:bg-gray-50 hover:text-red-700 transition-colors">Đăng xuất</button>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div className="flex gap-4">
+                <Link to="/login" className="text-white hover:text-yellow-400 transition-colors font-bold uppercase tracking-wider text-xs md:text-sm">Đăng nhập</Link>
+                <a href="#" className="text-white hover:text-yellow-400 transition-colors font-bold uppercase tracking-wider text-xs md:text-sm hidden md:block">Liên hệ</a>
+              </div>
             )}
           </div>
         </div>

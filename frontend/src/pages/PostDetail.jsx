@@ -5,29 +5,22 @@ import { Calendar, User, ArrowLeft, Share2, Printer } from 'lucide-react';
 import Layout from '../components/Layout';
 import CommentSection from '../components/CommentSection';
 import '../components/TiptapEditor.css';
+import { formatDateTimeVN } from '../utils/dateFormatter';
 
-// Hàm định dạng ngày tiếng Việt: "Thứ bảy, 02/05/2026, 07:19"
-const formatDateVN = (dateStr) => {
-  if (!dateStr) return 'Đang cập nhật';
-  const date = new Date(dateStr);
-  const dayNames = ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'];
-  const dayName = dayNames[date.getDay()];
-  const dd = String(date.getDate()).padStart(2, '0');
-  const mm = String(date.getMonth() + 1).padStart(2, '0');
-  const yyyy = date.getFullYear();
-  const hh = String(date.getHours()).padStart(2, '0');
-  const min = String(date.getMinutes()).padStart(2, '0');
-  return `${dayName}, ${dd}/${mm}/${yyyy}, ${hh}:${min}`;
-};
+
 
 const PostDetail = () => {
   const { id } = useParams();
   const [post, setPost] = useState(null);
+  const [recentPosts, setRecentPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
     window.scrollTo(0, 0);
+    setLoading(true);
+
+    // Fetch chi tiết bài báo
     axios.get(`http://localhost:8080/api/posts/${id}`)
       .then(response => {
         setPost(response.data);
@@ -38,6 +31,16 @@ const PostDetail = () => {
         setError("Không tìm thấy bài viết hoặc có lỗi xảy ra.");
         setLoading(false);
       });
+
+    // Fetch danh sách bài mới cho Sidebar
+    axios.get(`http://localhost:8080/api/posts`)
+      .then(response => {
+        const postsList = Array.isArray(response.data) ? response.data : (response.data?.content || []);
+        // Lọc bỏ bài hiện tại và lấy 5 bài
+        const filtered = postsList.filter(p => p.id !== Number(id));
+        setRecentPosts(filtered.slice(0, 5));
+      })
+      .catch(err => console.error("Error fetching recent posts:", err));
   }, [id]);
 
   if (loading) {
@@ -77,88 +80,148 @@ const PostDetail = () => {
           </div>
         </div>
 
-        {/* Hero: Tiêu đề & Metadata */}
-        <div className="w-full bg-white pt-8 pb-12">
-          <div className="container mx-auto px-4 max-w-5xl">
-            <h1 className="text-3xl md:text-5xl font-black text-gray-900 leading-[1.1] mb-8 tracking-tighter">
-              {post.title}
-            </h1>
-            
-            {/* Metadata — chỉ hiển thị người đăng và ngày tháng, ẨN Tag */}
-            <div className="flex flex-wrap items-center justify-between gap-6 border-y border-gray-100 py-6">
-              <div className="flex flex-wrap gap-8 text-gray-600 text-xs font-black uppercase tracking-tighter">
-                <div className="flex items-center">
-                  <User size={14} className="mr-2 text-red-700" />
-                  <span>{post.author?.fullName || 'Ban Biên Tập'}</span>
+        {/* Layout Chính (Grid 4 cột) */}
+        <div className="container mx-auto px-4 max-w-7xl pt-6">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+
+            {/* Cột Nội dung bài viết (3/4) */}
+            <div className="lg:col-span-3">
+              <div className="bg-white rounded-2xl shadow-xl overflow-hidden border border-gray-100 mb-8">
+
+                {/* Ảnh bìa + Tiêu đề đè lên */}
+                <div className="w-full relative aspect-[21/9] overflow-hidden bg-gray-900 group">
+                  <img
+                    src={post.thumbnailUrl || "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0"}
+                    alt={post.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000 opacity-90"
+                  />
+                  {/* Overlay Gradient từ dưới lên */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-6 md:p-10">
+                    <h1 className="text-3xl md:text-5xl font-black text-white leading-[1.2] tracking-tight drop-shadow-lg">
+                      {post.title}
+                    </h1>
+                  </div>
                 </div>
-                <div className="flex items-center border-l pl-8 border-gray-200">
-                  <Calendar size={14} className="mr-2 text-red-700" />
-                  <span>{formatDateVN(post.createdAt)}</span>
+
+                {/* Metadata */}
+                <div className="px-6 md:px-12 py-4 bg-gray-50 border-b border-gray-100 flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex flex-wrap gap-6 text-gray-600 text-xs font-black uppercase tracking-tighter">
+                    <div className="flex items-center">
+                      <User size={14} className="mr-2 text-red-700" />
+                      <span>{post.author?.fullName || 'Ban Biên Tập'}</span>
+                    </div>
+                    <div className="flex items-center border-l border-gray-200">
+                      <Calendar size={14} className="mr-2 text-red-700" />
+                      <span>{formatDateTimeVN(post.createdAt)}</span>
+                    </div>
+                  </div>
+                  <div className="flex gap-2">
+                    <button className="p-2 rounded-full bg-white text-gray-400 hover:text-red-700 hover:bg-red-50 border border-gray-200 transition-all shadow-sm">
+                      <Share2 size={16} />
+                    </button>
+                    <button className="p-2 rounded-full bg-white text-gray-400 hover:text-red-700 hover:bg-red-50 border border-gray-200 transition-all shadow-sm" onClick={() => window.print()}>
+                      <Printer size={16} />
+                    </button>
+                  </div>
                 </div>
-                {/* Tag đã bị ẩn — đã hiển thị qua Breadcrumb phía trên */}
+
+                {/* Phần nội dung */}
+                <div className="p-6 md:p-12">
+
+                  {/* Đoạn tóm tắt (Summary) */}
+                  {post.summary && (
+                    <div className="mb-6 pb-6 border-b border-gray-100">
+                      <p className="text-gray-800 text-lg md:text-xl leading-relaxed font-bold text-justify">
+                        <span className="text-red-700 uppercase">(TRUNG ĐOÀN 4 ONLINE)</span> - {post.summary}
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Nội dung HTML từ Tiptap */}
+                  <div
+                    className="article-content"
+                    dangerouslySetInnerHTML={{ __html: post.content }}
+                  />
+
+                  {/* Byline — Tên tác giả thực tế */}
+                  {post.byline && (
+                    <div className="mt-10 text-right">
+                      <span className="font-bold text-[1.15rem] text-gray-800 tracking-wide">
+                        {post.byline}
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Footer bài báo */}
+                  <div className="mt-12 pt-8 border-t-2 border-gray-100 flex justify-end">
+                    <div className="text-[10px] font-black text-gray-300 uppercase tracking-widest">
+                      Bản quyền © {new Date().getFullYear()} Trung đoàn 4
+                    </div>
+                  </div>
+                </div>
               </div>
-              
-              <div className="flex gap-3">
-                <button className="p-2.5 rounded-full bg-gray-50 text-gray-400 hover:text-red-700 hover:bg-red-50 transition-all shadow-sm">
-                  <Share2 size={18} />
-                </button>
-                <button className="p-2.5 rounded-full bg-gray-50 text-gray-400 hover:text-red-700 hover:bg-red-50 transition-all shadow-sm" onClick={() => window.print()}>
-                  <Printer size={18} />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        {/* Main Content */}
-        <div className="container mx-auto px-4 max-w-5xl -mt-6">
-          <div className="bg-white rounded-2xl shadow-2xl overflow-hidden border border-gray-100">
-            {/* Ảnh bìa */}
-            <div className="w-full aspect-video overflow-hidden">
-              <img 
-                src={post.thumbnailUrl || "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0"} 
-                alt={post.title}
-                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
-              />
+              {/* Bình luận */}
+              <CommentSection postId={id} />
             </div>
 
-            <div className="p-8 md:p-16">
-              {/* "Nhấn mạnh bài báo" (Summary block) đã bị ẩn theo yêu cầu */}
+            {/* Cột Sidebar (1/4) */}
+            <div className="lg:col-span-1 space-y-8">
 
-              {/* Nội dung HTML từ Tiptap — căn đều 2 bên */}
-              <div 
-                className="article-content"
-                dangerouslySetInnerHTML={{ __html: post.content }}
-              />
-
-              {/* Byline — Tên tác giả thực tế, góc phải cuối bài */}
-              {post.byline && (
-                <div className="mt-10 text-right">
-                  <span className="font-bold text-[1.15rem] text-gray-800 tracking-wide">
-                    {post.byline}
-                  </span>
+              {/* Box Tin mới nhất */}
+              <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden top-20">
+                <div className="bg-red-700 text-white p-4">
+                  <h3 className="font-black uppercase tracking-tighter text-lg flex items-center gap-2">
+                    <span className="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span> Tin mới nhất
+                  </h3>
                 </div>
-              )}
-
-              {/* Footer */}
-              <div className="mt-12 pt-8 border-t-2 border-gray-100 flex justify-end">
-                <div className="text-[10px] font-black text-gray-300 uppercase tracking-widest">
-                  Bản quyền © {new Date().getFullYear()} Trung đoàn 4
+                <div className="divide-y divide-gray-100 p-2">
+                  {recentPosts.length > 0 ? recentPosts.map((rp) => (
+                    <Link key={rp.id} to={`/posts/${rp.id}`} className="flex gap-3 p-3 hover:bg-gray-50 transition-colors group">
+                      <div className="w-20 h-16 rounded overflow-hidden flex-shrink-0">
+                        <img
+                          src={rp.thumbnailUrl || "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0"}
+                          alt={rp.title}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        />
+                      </div>
+                      <h4 className="text-sm font-bold text-gray-800 group-hover:text-red-700 line-clamp-3 leading-snug transition-colors">
+                        {rp.title}
+                      </h4>
+                    </Link>
+                  )) : (
+                    <p className="p-4 text-center text-sm text-gray-500">Chưa có bài viết nào.</p>
+                  )}
                 </div>
               </div>
-            </div>
-          </div>
 
-          {/* Bình luận */}
-          <CommentSection postId={id} />
+              {/* Box Tin xem nhiều (Tạm thời lấy cùng dữ liệu) */}
+              <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+                <div className="bg-gray-800 text-white p-4">
+                  <h3 className="font-black uppercase tracking-tighter text-lg flex items-center gap-2">
+                    <span className="text-red-500">★</span> Tin xem nhiều
+                  </h3>
+                </div>
+                <div className="divide-y divide-gray-100 p-2">
+                  {recentPosts.length > 0 ? recentPosts.map((rp) => (
+                    <Link key={rp.id} to={`/posts/${rp.id}`} className="flex gap-3 p-3 hover:bg-gray-50 transition-colors group">
+                      <div className="w-20 h-16 rounded overflow-hidden flex-shrink-0">
+                        <img
+                          src={rp.thumbnailUrl || "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0"}
+                          alt={rp.title}
+                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 group-hover:grayscale-0 group-hover:opacity-100"
+                        />
+                      </div>
+                      <h4 className="text-sm font-bold text-gray-800 group-hover:text-red-700 line-clamp-3 leading-snug transition-colors">
+                        {rp.title}
+                      </h4>
+                    </Link>
+                  )) : (
+                    <p className="p-4 text-center text-sm text-gray-500">Chưa có bài viết nào.</p>
+                  )}
+                </div>
+              </div>
 
-          {/* Tin liên quan */}
-          <div className="mt-16">
-            <h4 className="text-xl font-black text-gray-800 uppercase tracking-tighter mb-8 border-b-4 border-red-700 inline-block pb-2">Tin liên quan</h4>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 opacity-50 grayscale pointer-events-none">
-                <div className="bg-white p-4 rounded-xl shadow h-40 flex items-center justify-center font-bold text-gray-300">Đang cập nhật...</div>
-                <div className="bg-white p-4 rounded-xl shadow h-40 flex items-center justify-center font-bold text-gray-300">Đang cập nhật...</div>
-                <div className="bg-white p-4 rounded-xl shadow h-40 flex items-center justify-center font-bold text-gray-300">Đang cập nhật...</div>
             </div>
           </div>
         </div>
