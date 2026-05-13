@@ -115,6 +115,37 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 - Toàn bộ nội dung bài báo hiển thị font "Be Vietnam Pro".
 - Ảnh trong bài báo luôn rộng bằng khung chứa (100% width) và không bị méo.
 
+---
 
+### Phase 11: Tối ưu hiển thị nội dung và Hình ảnh (Client-side)
+**Status**: ✅ Completed
+**Objective**: Tối ưu giao diện cho nhóm người không đăng nhập (độc giả): thêm Logo lớn ở Header, ẩn Menu thành 3 gạch khi đăng nhập, đổi màu Footer, thêm nút Scroll-to-top, và cải tiến toàn diện layout trang chi tiết bài báo (Post Detail) với Sidebar (Tin xem nhiều, Tin mới).
+**Depends on**: Phase 10
 
+**Tasks**:
+- [x] **[Header]** Thay thế khối tên đơn vị bằng hình ảnh logo từ `logo-header.png`.
+- [x] **[Header]** Chuyển đổi các nút chức năng của người dùng đã đăng nhập thành Dropdown Menu (3 gạch ngang) với các tùy chọn: Thêm bài viết, Trang quản trị, Đăng xuất.
+- [x] **[Footer]** Đổi màu nền Footer đồng bộ với Header (`bg-red-700`).
+- [x] **[Layout]** Thêm nút mũi tên Scroll-to-top ở góc phải màn hình.
+- [x] **[PostDetail]** Đưa tiêu đề bài báo đè lên ảnh bìa với lớp phủ tối (gradient).
+- [x] **[PostDetail]** Tái cấu trúc layout: Phần bài báo chiếm 3/4 chiều ngang, Sidebar chiếm 1/4.
+- [x] **[PostDetail]** Hiển thị đoạn tóm tắt bài báo (trường `summary`) ở đầu nội dung chính, in đậm, tiền tố "(TRUNG ĐOÀN 4 ONLINE) - ".
+- [x] **[PostDetail]** Phát triển giao diện Sidebar hiển thị danh sách "Tin xem nhiều" và "Tin mới" (sử dụng danh sách bài viết mới nhất cho cả 2 để mô phỏng).
 
+**Verification**:
+- Giao diện Header mới hiển thị đúng logo, không bị bể. Menu Dropdown hoạt động mượt mà.
+- Footer đổi màu hợp lý, chữ không bị chìm.
+- Post Detail có layout 2 cột rõ ràng, tiêu đề hiển thị đẹp trên ảnh bìa. Đoạn tóm tắt được hiển thị chính xác.
+
+---
+
+### Phase 12: Cập nhật định dạng ngày giờ chuẩn GMT+7
+**Status**: ⬜ Not Started
+**Objective**: Điều chỉnh hiển thị ngày giờ trên header và các vị trí khác (như chi tiết bài báo) sang chuẩn múi giờ GMT+7, với định dạng "Thứ [X], DD/MM/YYYY | HH:mm GMT+7".
+**Depends on**: Phase 11
+
+**Tasks**:
+- [ ] TBD (run /plan 12 to create)
+
+**Verification**:
+- TBD
