@@ -140,7 +140,7 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 ---
 
 ### Phase 12: Cập nhật định dạng ngày giờ chuẩn GMT+7
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Điều chỉnh hiển thị ngày giờ trên header và các vị trí khác (như chi tiết bài báo) sang chuẩn múi giờ GMT+7, với định dạng "Thứ [X], DD/MM/YYYY | HH:mm GMT+7".
 **Depends on**: Phase 11
 
