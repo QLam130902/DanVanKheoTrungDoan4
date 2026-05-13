@@ -1,10 +1,8 @@
-## Current Position
-- **Phase**: 12 (completed)
-- **Task**: All tasks complete
-- **Status**: Verified
+## Current State
 
-## Last Session Summary
-Phase 12 executed successfully. Đã tạo tiện ích `dateFormatter.js` và áp dụng định dạng GMT+7 ("Thứ Tư, 13/05/2026 | 08:59 GMT+7") cho toàn bộ hệ thống.
+**Current Phase**: Phase 13 (Planning)
+**Current Step**: Khởi tạo Phase 13. Chờ lệnh `/plan 13`.
 
-## Next Steps
-1. Chờ yêu cầu mới từ người dùng hoặc tiếp tục tối ưu các tính năng khác.
+## Recent Changes
+- Hoàn thành Phase 12: Cập nhật định dạng ngày giờ chuẩn GMT+7 (full format cho Header/PostDetail và short format cho các nơi khác).
+- Vừa nhận yêu cầu Phase 13: Sửa lỗi hiển thị tiêu đề Sidebar bị tràn nội dung (PostDetail).

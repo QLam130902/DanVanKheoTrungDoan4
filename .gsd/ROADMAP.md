@@ -149,3 +149,16 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 
 **Verification**:
 - TBD
+
+---
+
+### Phase 13: Sửa lỗi hiển thị tiêu đề Sidebar (PostDetail)
+**Status**: ⬜ Not Started
+**Objective**: Khắc phục lỗi hiển thị tiêu đề tin bài bị "thừa" nội dung ở phía dưới khi tiêu đề quá dài trong các box "Tin mới nhất" và "Tin xem nhiều" ở trang chi tiết.
+**Depends on**: Phase 12
+
+**Tasks**:
+- [ ] TBD (run /plan 13 to create)
+
+**Verification**:
+- TBD
