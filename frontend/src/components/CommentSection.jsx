@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import AuthService from '../services/auth.service';
 import { Send, User as UserIcon, MessageSquare } from 'lucide-react';
+import { formatDateTimeVN } from '../utils/dateFormatter';
 
 const CommentSection = ({ postId }) => {
   const [comments, setComments] = useState([]);
@@ -101,7 +102,7 @@ const CommentSection = ({ postId }) => {
               <div>
                 <div className="flex items-center gap-3 mb-1">
                   <span className="font-black text-gray-800 text-sm">{comment.author?.fullName || comment.author?.username}</span>
-                  <span className="text-[10px] text-gray-400 font-medium">{new Date(comment.createdAt).toLocaleString('vi-VN')}</span>
+                  <span className="text-[10px] text-gray-400 font-medium">{formatDateTimeVN(comment.createdAt)}</span>
                 </div>
                 <p className="text-gray-700 leading-relaxed text-sm font-medium">
                   {comment.content}

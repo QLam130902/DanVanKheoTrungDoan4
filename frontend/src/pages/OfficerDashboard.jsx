@@ -4,6 +4,7 @@ import AdminSidebar from '../components/AdminSidebar';
 import PostService from '../services/post.service';
 import AuthService from '../services/auth.service';
 import { Plus, Edit, Trash2, ExternalLink, Search } from 'lucide-react';
+import { formatDateTimeVN } from '../utils/dateFormatter';
 
 const OfficerDashboard = () => {
   const [posts, setPosts] = useState([]);
@@ -136,7 +137,7 @@ const OfficerDashboard = () => {
                         </span>
                       </td>
                       <td className="px-8 py-6 text-xs font-bold text-gray-500 uppercase tracking-tighter">
-                        {post.createdAt ? new Date(post.createdAt).toLocaleDateString('vi-VN') : "N/A"}
+                        {post.createdAt ? formatDateTimeVN(post.createdAt) : "N/A"}
                       </td>
                       <td className="px-8 py-6">
                         <div className="flex justify-end gap-2">
