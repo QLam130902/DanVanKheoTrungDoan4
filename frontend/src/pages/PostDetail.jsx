@@ -185,7 +185,7 @@ const PostDetail = () => {
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       </div>
-                      <h4 className="text-sm font-bold text-gray-800 group-hover:text-red-700 line-clamp-3 leading-snug transition-colors">
+                      <h4 className="text-sm font-bold text-gray-800 group-hover:text-red-700 line-clamp-3 overflow-hidden leading-snug transition-colors">
                         {rp.title}
                       </h4>
                     </Link>
@@ -212,7 +212,7 @@ const PostDetail = () => {
                           className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 group-hover:grayscale-0 group-hover:opacity-100"
                         />
                       </div>
-                      <h4 className="text-sm font-bold text-gray-800 group-hover:text-red-700 line-clamp-3 leading-snug transition-colors">
+                      <h4 className="text-sm font-bold text-gray-800 group-hover:text-red-700 line-clamp-3 overflow-hidden leading-snug transition-colors">
                         {rp.title}
                       </h4>
                     </Link>
