@@ -1,12 +1,10 @@
-## Current State
+## Current Position
+- **Phase**: 15 (completed)
+- **Task**: All tasks complete
+- **Status**: Verified
 
-**Current Phase**: Phase 15
-**Current Step**: Planning complete
-**Status**: Ready for execution
+## Last Session Summary
+Phase 15 executed successfully. Đã làm cho thanh top-bar dính ở trên đầu màn hình bằng cách điều chỉnh cấu trúc Fragment trong Header.
 
 ## Next Steps
-1. /execute 15
-
-## Recent Changes
-- Hoàn thành Phase 14: Tối ưu hiển thị ảnh bìa PostDetail.
-- Khởi tạo và thiết lập PLAN.md cho Phase 15 (Sticky Top-bar cho Header).
+1. Chờ yêu cầu mới từ người dùng.

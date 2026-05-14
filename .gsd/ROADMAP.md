@@ -179,7 +179,7 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 ---
 
 ### Phase 15: Sticky Top-bar cho Header
-**Status**: ⬜ Not Started
+**Status**: ✅ Complete
 **Objective**: Làm cho thanh top-bar (navigation) của Header luôn dính ở trên đầu màn hình khi người dùng cuộn xuống, đảm bảo khả năng truy cập menu nhanh chóng mà không làm ảnh hưởng đến phần Logo.
 **Depends on**: Phase 14
 
