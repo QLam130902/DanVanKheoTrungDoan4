@@ -191,8 +191,8 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 
 ---
 
-### Phase 16: Tối ưu khoảng cách Top cho PostDetail
-**Status**: ⬜ Not Started
+### Phase 16: Tối ưu khoảng cách Top và Responsive Header
+**Status**: ✅ Complete
 **Objective**: Kiểm tra và giảm khoảng cách đệm phía trên (padding-top) của trang chi tiết bài viết từ mức 8 xuống mức 2 để tối ưu không gian hiển thị.
 **Depends on**: Phase 15
 
