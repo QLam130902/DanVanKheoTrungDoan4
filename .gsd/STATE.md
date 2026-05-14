@@ -1,10 +1,8 @@
-## Current Position
-- **Phase**: 15 (completed)
-- **Task**: All tasks complete
-- **Status**: Verified
+## Current State
 
-## Last Session Summary
-Phase 15 executed successfully. Đã làm cho thanh top-bar dính ở trên đầu màn hình bằng cách điều chỉnh cấu trúc Fragment trong Header.
+**Current Phase**: Phase 16 (Planning)
+**Current Step**: Khởi tạo Phase 16. Chờ lệnh `/plan 16`.
 
-## Next Steps
-1. Chờ yêu cầu mới từ người dùng.
+## Recent Changes
+- Hoàn thành Phase 15: Sticky Top-bar cho Header.
+- Vừa nhận yêu cầu Phase 16: Tối ưu khoảng cách Top cho PostDetail.

@@ -188,3 +188,16 @@ Dưới đây là các giai đoạn phát triển chính để hoàn thiện h�
 
 **Verification**:
 - TBD
+
+---
+
+### Phase 16: Tối ưu khoảng cách Top cho PostDetail
+**Status**: ⬜ Not Started
+**Objective**: Kiểm tra và giảm khoảng cách đệm phía trên (padding-top) của trang chi tiết bài viết từ mức 8 xuống mức 2 để tối ưu không gian hiển thị.
+**Depends on**: Phase 15
+
+**Tasks**:
+- [ ] TBD (run /plan 16 to create)
+
+**Verification**:
+- TBD
