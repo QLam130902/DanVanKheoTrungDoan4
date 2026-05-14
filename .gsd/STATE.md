@@ -1,9 +1,8 @@
-## Current Position
-- **Phase**: 14 (verified)
-- **Status**: ✅ Complete and verified
+## Current State
 
-## Last Session Summary
-Phase 14 executed successfully. Đã tinh chỉnh tiêu đề PostDetail nhỏ gọn hơn (`text-3xl`, `max-w-70%`, `text-justify`) để làm nổi bật ảnh bìa gốc.
+**Current Phase**: Phase 15 (Planning)
+**Current Step**: Khởi tạo Phase 15. Chờ lệnh `/plan 15`.
 
-## Next Steps
-1. Tiếp tục với các yêu cầu mới.
+## Recent Changes
+- Hoàn thành Phase 14: Tối ưu hiển thị ảnh bìa PostDetail (giữ độ sáng gốc, thêm nền cho text).
+- Vừa nhận yêu cầu Phase 15: Sticky Top-bar cho Header.
