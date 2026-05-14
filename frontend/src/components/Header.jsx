@@ -28,7 +28,7 @@ const Header = () => {
   const showAdminBoard = currentUser?.roles?.includes("ROLE_ADMIN");
 
   return (
-    <header className="w-full">
+    <>
       {/* Khối Logo ở trên cùng */}
       <div className="bg-white py-2 px-4 md:px-8 max-w-7xl mx-auto flex flex-col items-end relative">
         <div className="w-full flex justify-center">
@@ -92,7 +92,7 @@ const Header = () => {
           </div>
         </div>
       </nav>
-    </header>
+    </>
   );
 };
 
