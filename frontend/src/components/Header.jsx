@@ -32,7 +32,7 @@ const Header = () => {
       {/* Khối Logo ở trên cùng */}
       <div className="bg-white py-2 px-4 md:px-8 max-w-7xl mx-auto flex flex-col items-end relative">
         <div className="w-full flex justify-center">
-          <Link to="/" className="w-[50%] md:w-[50%] flex justify-center">
+          <Link to="/" className="w-full md:w-[50%] flex justify-center">
             <img src="/logo-header.png" alt="Dân vận khéo điện tử Trung đoàn 4" className="w-full h-auto object-contain drop-shadow-sm" />
           </Link>
         </div>

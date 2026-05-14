@@ -30,7 +30,7 @@ const Layout = ({ children }) => {
   return (
     <div className="min-h-screen flex flex-col w-full relative">
       <Header />
-      <main className="flex-grow max-w-7xl mx-auto w-full px-4 py-8">
+      <main className="flex-grow max-w-7xl mx-auto w-full px-4 pb-8 pt-0">
         {children}
       </main>
       <Footer />
