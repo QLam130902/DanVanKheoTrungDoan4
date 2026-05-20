@@ -81,7 +81,7 @@ const PostDetail = () => {
         </div>
 
         {/* Layout Chính (Grid 4 cột) */}
-        <div className="container mx-auto px-4 max-w-7xl pt-6">
+        <div className="container mx-auto px-4 max-w-7xl pt-2">
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
 
             {/* Cột Nội dung bài viết (3/4) */}
@@ -96,8 +96,8 @@ const PostDetail = () => {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
                   />
                   <div className="absolute inset-0 flex flex-col justify-end p-4 md:p-8">
-                    <div className="bg-black/40 backdrop-blur-md p-4 rounded-xl max-w-[70%] w-fit border border-white/10 shadow-2xl">
-                      <h1 className="text-xl md:text-3xl font-black text-white leading-tight tracking-tight drop-shadow-lg text-justify">
+                    <div className="bg-black/40 backdrop-blur-md rounded-xl max-w-[100%] w-fit border border-white/10 shadow-2xl">
+                      <h1 className="text-xl md:text-3xl font-black text-white p-2 leading-tight tracking-tight drop-shadow-lg text-justify">
                         {post.title}
                       </h1>
                     </div>
@@ -197,7 +197,7 @@ const PostDetail = () => {
               </div>
 
               {/* Box Tin xem nhiều (Tạm thời lấy cùng dữ liệu) */}
-              <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden">
+              <div className="bg-white rounded-xl shadow-lg border border-gray-100 overflow-hidden sticky top-12">
                 <div className="bg-gray-800 text-white p-4">
                   <h3 className="font-black uppercase tracking-tighter text-lg flex items-center gap-2">
                     <span className="text-red-500">★</span> Tin xem nhiều

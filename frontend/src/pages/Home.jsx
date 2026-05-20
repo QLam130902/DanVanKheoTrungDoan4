@@ -35,7 +35,7 @@ const Home = () => {
 
   return (
     <Layout>
-      <div className="max-w-7xl mx-auto py-8 px-4">
+      <div className="max-w-7xl mx-auto py-3 px-4">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Main News Section */}
           <div className="lg:col-span-3 space-y-12">
